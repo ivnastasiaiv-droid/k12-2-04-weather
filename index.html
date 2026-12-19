@@ -1,0 +1,147 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K12. Часть 2. Урок 4. Закрепление лексики</title>
+<style>
+@font-face{font-family:Lesson;src:local("KaiTi"),local("楷体"),local("SimKai"),local("Kaiti SC"),local("STKaiti");unicode-range:U+3000-9FFF,U+FF00-FFEF}
+*{box-sizing:border-box}body{margin:0;color:#153957;background:linear-gradient(#e2f2fa,#f6f7f2 650px) fixed;font:16px/1.45 system-ui,sans-serif}main{max-width:1070px;margin:auto;padding:24px 20px}header{position:relative;background:#173f60;color:white;border-radius:26px;overflow:hidden;padding:32px 4%;isolation:isolate}header svg{position:absolute;height:140%;right:0;bottom:-12%;z-index:-2}header:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#173f60 69%,transparent 82%);z-index:-1}
+h1{font-size:clamp(23px,3.3vw,37px);letter-spacing:-.04em;margin:5px 0}strong{color:#ffdc94;letter-spacing:.07em;font-size:14px}#total{font-size:14px;color:#dcf4ff}nav,.choices,.pair,.gallery{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}nav{margin:18px 0;grid-template-columns:repeat(6,1fr);gap:7px}
+button,input{font:inherit;color:inherit}button{background:white;border:1.5px solid #cadde6;border-radius:15px;cursor:pointer;padding:12px 8px;transition:background .15s}button:enabled:hover{border-color:#23828a;background:#edfafa;color:#155869}button:focus-visible,input:focus-visible{outline:3px solid #ffb745}button:disabled{cursor:default}nav button{font-size:13px;font-weight:600;padding:11px 1px}nav span{display:block;font:24px Lesson,KaiTi,serif}button.active,.primary{background:#126e73;color:white;border-color:#126e73}
+article{background:white;padding:26px 4%;border:1px solid #dfeaf0;border-radius:24px;box-shadow:0 12px 32px #1f46620b}h2{font-size:21px;margin:0 0 4px;line-height:1.3}.zh,[lang=zh]{font:normal 28px/1.5 Lesson,KaiTi,STKaiti,serif}#cn{color:#477184;font-size:23px}#steps{display:flex;flex-wrap:wrap;gap:6px;margin:19px 0}#steps button{width:34px;height:34px;font-size:14px;border-radius:11px;padding:0}.current{outline:2px solid #25587d;outline-offset:1px}#task{text-align:center}.prompt{padding:18px 10px;background:#f1f7fa;border-radius:18px;margin:16px 0 20px;font-size:clamp(26px,3.1vw,34px)}.big{font-size:64px;letter-spacing:.1em}.choices button{font-size:30px}.latin button{font:24px Georgia,serif;padding:20px 0}.pair{grid-template-columns:1fr 1fr;max-width:670px;margin:auto;column-gap:7%}.pair button{padding:6px 1px}.selected{background:#fff1cc;border-color:#e7ad45}
+button.good,.good{background:#dff7ec;color:#096553;border-color:#75c5aa}button.bad,.bad{background:#ffede7;color:#9e3b2b;border-color:#ee907d}
+footer,#status,.entry{display:flex;align-items:center;justify-content:center;gap:10px}footer{border-top:1px solid #e6edf2;padding-top:16px;justify-content:space-between}footer button,.primary{padding:12px 20px;font-weight:600}footer button:disabled{opacity:.45}#status{min-height:53px;font-size:15px;font-weight:600;text-align:center}.entry input{width:96px;text-align:center;padding:6px;border:2px solid #a6c4ce;border-radius:13px;font-size:26px}.char{margin:15px auto;font:112px/154px Lesson,KaiTi,serif;background:linear-gradient(90deg,transparent 49.6%,#ecd1c4 50%,transparent 50.4%),linear-gradient(transparent 49.6%,#ecd1c4 50%,transparent 50.4%);border:2px solid #e6baa5;width:158px}.gallery button{padding:5px;border-width:3px;overflow:hidden}.gallery svg{display:block;width:100%;border-radius:10px}.temp{font-size:24px;font-weight:650;display:block;padding:6px}.duo{display:flex;gap:5px}.duo>div{flex:1;min-width:0}.duo .temp{font-size:19px}.duo .zh{font-size:21px}#reset{display:block;margin:16px auto;background:transparent;border:0;color:#527085;font-size:14px}
+@media(max-width:800px){nav{grid-template-columns:repeat(3,1fr)}header svg{right:-70px}header:after{background:linear-gradient(90deg,#173f60 46%,#173f6066)}main{padding:12px}article{padding:20px 14px}.gallery{gap:4px}.gallery button{padding:2px}.choices{gap:5px}.latin button{font-size:20px}.pair button{font-size:23px}.pair{column-gap:4%}}
+@media(max-width:570px){header{padding:19px 14px}header svg{height:100%;right:-40px}header:after{background:linear-gradient(90deg,#173f60 35%,#173f6099)}h1{max-width:65%}nav{margin:10px 0}nav button{padding:5px 0}h2{font-size:18px}#cn{font-size:20px}.gallery{grid-template-columns:1fr 1fr;gap:7px}.gallery.double{grid-template-columns:1fr}.double button{max-width:310px;width:100%;margin:auto}.gallery:not(.double) button:last-child{grid-column:1/3;width:50%;margin:auto}.choices button{font-size:24px}.latin button{font-size:18px}.prompt{font-size:24px}.big{font-size:48px}footer button{padding:10px}.temp{font-size:18px}}
+</style>
+<main><header><strong>K12 · Часть 2 · Урок 4</strong><h1>Закрепление лексики</h1><div id="total"></div></header>
+<nav></nav><article><h2></h2><div id="cn" lang="zh"></div><div id="steps"></div><div id="task"></div><div id="status" role="status"></div><footer><button id="prev">← Назад</button><button id="next" class="primary">Дальше →</button></footer></article><button id="reset">Начать раздел заново</button></main>
+<script>
+const $=s=>document.querySelector(s),shuffle=a=>{a=[...a];for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let uid=0
+function art(kind){
+const id='sky'+uid++,snow=['snow','man','camera','frost'].includes(kind),night=['night','moon','stars'].includes(kind),storm=kind=='storm',rain=storm||kind=='rain',gray=rain||['snow','cloud'].includes(kind),wind=kind=='wind'
+let [top,low]=night?['#172354','#836fb6']:storm?['#37486e','#9fabc3']:gray?['#739abc','#dee9ed']:['#48b3e4','#fff4d8']
+const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',path=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>',group=(x,y,s,body)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+body+'</g>'
+const cloud=(x,y,s,c)=>group(x,y,s,path('M0 0a18 18 0 0 1 4-36a29 29 0 0 1 55-4a22 22 0 0 1 27 16a13 13 0 0 1 0 26Z',c))
+const pine=(x,y,s)=>group(x,y,s,'<path stroke="#745149" stroke-width="6" d="M0 0V-44"/>'+repeat(3,i=>group(0,-12-i*19,1-i*.16,path('M-25 0Q-10-16 0-45Q10-16 25 0Q0 8-25 0',night?'#192f52':'#18675f')+path('M-22-4Q-9-19 0-45Q8-21 22-4L6-10L0-4L-8-10Z',snow?'#fff':night?'#265071':'#39937a'))))
+let sky=night?(kind!='stars'?circle(210,47,26,'#fff2a3')+circle(222,39,23,'url(#'+id+')'):'')+(kind!='moon'?repeat(32,i=>group(8+i*107%289,7+i*47%93,.4+i%4*.19,path('M0-6L1-1L5 0L1 1L0 6L-1 1L-5 0L-1-1Z','#fff2c4'))):''):gray?'':circle(219,50,43,'#fff7b644')+circle(219,50,32,'#fff7b688')+circle(219,50,24,'#ffdb68')
+if(kind=='bow')sky+=repeat(6,i=>'<circle cx="142" cy="158" r="'+(128-i*7)+'" stroke="'+['#ff6e64','#ffa84e','#ffe476','#76ca82','#519ce6','#976bc5'][i]+'" stroke-width="7.5" fill="none"/>')
+if(gray)sky+=repeat(5,i=>cloud(i*73-16,38+i%2*22,1.35,storm?['#465477','#596687'][i%2]:rain?'#7893ae':i%2?'#e1eaf2':'#c6d9e8'))
+else if(!night)sky+=cloud(29,55,.63,'#ffffffdd')+cloud(244,87,.52,'#ffffffcc')
+if(storm)sky+=path('M140 47L105 101H131L107 149L173 80H144L169 47Z','#ffeb83')
+if(wind)sky+='<path d="M15 81H170a14 14 0 1 0-14-14M65 93H229a11 11 0 1 0-11-11M30 105H145a10 10 0 1 1-10 10" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>'
+let house=group(186,111,.87,path('M0 28L31 1H85L105 28V67H0Z','#f3be84')+path('M0 28L31 1L60 28V67H0Z','#ffe4aa')+path('M72 10V-8H84V20Z','#975047')+path('M-8 29L30-5H85L115 29H56L30 6L-1 34Z',snow?'white':'#cf5544')+path('M18 67V37H40V67Z','#864635')+'<rect x="73" y="36" width="18" height="19" fill="#ffdf68" stroke="#925442" stroke-width="4"/><path d="M82 36V55M73 46H91" stroke="#925442" stroke-width="2"/>'+circle(30,22,6,'#ac6543'))
+let ground=path('M0 145L63 81L104 123L168 77L243 139L300 105V220H0Z',night?'#494977':'#80b1c7')+path('M35 110L63 81L85 104L64 96L55 105L51 99ZM138 99L168 77L196 100L169 90L161 96L155 92Z','#ffffffa8')+path('M0 119Q108 168 300 119V220H0Z',snow?'#cee8f6':night?'#33436b':'#6db6a3')+pine(167,164,.61)+house+pine(281,176,1.02)+path('M0 172Q80 136 300 175V220H0Z',snow?'#eefbff':night?'#39487a':'#a2cf76')+path('M211 168Q123 183 197 220H275Q154 183 211 168',snow?'#d4eaf6':night?'#6c6990':'#eed395')+pine(22,183,1.14)+pine(56,188,.78)+path('M0 187Q82 169 183 220H0Z',snow?'white':night?'#24385d':'#65ae75')
+if(kind=='man')ground+=group(122,151,1,'<path d="M-19 6L-46-17M21 5L49-22" stroke="#804432" stroke-width="5"/>'+circle(0,13,35,'#c7e4f6')+circle(-4,10,32,'white')+circle(0,-34,25,'white')+circle(-10,-36,3,'#222846')+circle(7,-36,3,'#222846')+path('M0-32L-27-25L0-25Z','#ff8628')+path('M-24-19Q0-8 23-19L25-7L17-4L28 21L15 25L5-3L-24-7Z','#e84242')+path('M-27-48Q-27-78 0-77Q25-77 27-48Z','#dc4149')+circle(0,-79,7,'white')+circle(0,8,4,'#293654')+circle(0,25,4,'#293654'))
+if(kind=='camera')ground+=group(60,86,1,'<path d="M20 20Q69-71 125 20" fill="none" stroke="#9e442f" stroke-width="8"/><rect x="12" y="6" width="24" height="12" rx="4" fill="#dc5844"/>'+path('M42 20L52 0H93L106 20Z','#283a52')+'<rect y="15" width="150" height="89" rx="14" fill="#20354c"/><rect y="15" width="150" height="29" rx="9" fill="#608296"/><rect x="114" y="23" width="24" height="12" rx="3" fill="#fff1bc"/>'+circle(73,60,44,'#12263a')+circle(73,60,37,'#b3d5da')+circle(73,60,32,'#256082')+circle(73,60,23,'#182c55')+circle(62,48,9,'#95e4ff')+circle(82,68,4,'white'))
+let fx=rain?repeat(62,i=>'<path d="M'+i*79%310+' '+(50+i*61%158)+'l-6 13" stroke="#daefff" stroke-width="2.4" stroke-linecap="round"/>'):kind=='snow'?repeat(65,i=>circle(i*67%300,i*53%182,1.6+i%3,'white')):wind?repeat(9,i=>group(31+i*97%255,60+i*43%98,.8,path('M0 0Q0-15 23-11Q17 4 0 0',i%2?'#f89932':'#dc6531'))):''
+return '<svg viewBox="0 0 300 220" aria-hidden="true"><defs><linearGradient id="'+id+'" x2="0" y2="100%"><stop stop-color="'+top+'"/><stop offset="1" stop-color="'+low+'"/></linearGradient></defs><rect width="300" height="220" fill="url(#'+id+')"/>'+sky+ground+fx+'</svg>'}
+$('header').insertAdjacentHTML('beforeend',art('man'))
+const sections=[
+['拼音','Пиньинь','Выбери правильный пиньинь.','选出正确的拼音。',[
+'而且 érqiě érqiè ěrqiě','以前 yǐqián yìqián yǐqiǎn','生活 shēnghuó shēnhuó shénghuò','正是 zhèngshì zhēngshì zhèngshí','因为 yīnwèi yǐnwèi yīnwěi','东北 Dōngběi Dòngběi Dōngbèi','正常 zhèngcháng zhēngcháng zhèngchǎng','冬天 dōngtiān dòngtiān dōngtián','经常 jīngcháng jīncháng jǐngcháng','今后 jīnhòu jīnghòu jīnhóu','机会 jīhuì jǐhuì jīhuí','相机 xiàngjī xiāngjī xiàngjí','也许 yěxǔ yèxǔ yěxú','从来 cónglái cōnglái cónglǎi']],
+['连一连','Пары','Соедини части выражений. Выбери карточку слева, затем справа.','连一连。先选左边的，再选右边的。',[
+['一台 相机','零下 五度','天气 预报','看雪的 机会','越来越 冷'],
+['生活在 东北','从来没 见过雪','又冷 又饿','冬天的 天气','照顾好 自己'],
+['正是因为 下雨了，所以我们没去。','三年 以前','今后的 日子','这儿经常 下雪吗？','他有 一台新相机。']
+]],
+['填空','Пропуски','Выбери слово и вставь его в пропуск.','选择合适的词语填空。',[
+'今天很冷，___风也很大。 而且 从来 相机',
+'我___住在南方，现在住在北京。 以前 机会 而且',
+'你喜欢在这个城市___吗？ 生活 机会 正常',
+'现在___看雪的好时候。 正是 从来 而且',
+'___外面在下大雨，所以我们今天不去动物园了。 因为 而且 从来',
+'哈尔滨在中国的___。 东北 冬天 以前',
+'在东北，冬天下雪很___。 正常 经常 也许',
+'一年里，最冷的季节是___。 冬天 东北 机会',
+'我一个星期去四次图书馆。你也___去吗？ 经常 从来 正常',
+'我今天第一次看见雪。___我还想再来这里看雪。 今后 以前 从来',
+'这次没去动物园，没关系，以后还有___。 机会 生活 冬天',
+'我想给小猫拍照。你的___在哪儿？ 相机 机会 天气',
+'明天会下雪吗？我不知道，___会吧。 也许 从来 而且',
+'这是我第一次来北京。我以前___没来过。 从来 相机 今后',
+'我喜欢这里的___，每天都很开心。 生活 正常 以前',
+'我今天没带___，只能用手机拍照了。 相机 机会 生活',
+'这儿的冬天___下雪，一个星期能下好几次。 经常 正常 从来',
+'明天我们有___去东北看雪吗？ 机会 相机 生活',
+'___我怕冷，所以妈妈给我买了这件衣服。 正是因为 而且 也许'
+]],
+['笔画','Черты','Посчитай черты в иероглифе и введи число.','数一数，这个汉字有几画？写出数字。',[
+'而 6','且 5','以 4','前 9','生 5','活 9','正 5','是 9','因 6','为 4','东 5','北 5','常 11','冬 5','天 4','经 8','今 4','后 6','机 6','会 6','相 9','也 3','许 6']],
+['选图片','Картинки','Подбери картинку к предложению.','读句子，选出合适的图片。',[
+'雪停了，房子前面有一个雪人。 man camera snow',
+'我的相机在雪地上。 camera man frost',
+'雨停了，天上有一道漂亮的彩虹。 bow storm sun',
+'今天晚上能看到月亮和很多星星。 night moon stars',
+'外面刮风了，树叶都飞起来了。 wind cloud rain',
+'我很怕打雷，妈妈说一会儿就好了。 storm rain cloud',
+'今天是阴天，不过没下雨。 cloud rain sun',
+'东北的冬天经常下雪。看，现在又下雪了！ snow frost rain',
+'今天是晴天，没有刮风，也没有下雨。 sun wind cloud',
+'晚上能看到很多星星，可是看不到月亮。 stars moon night'
+]],
+['天气预报','Прогноз погоды','Прочитай прогноз и выбери картинку. Учитывай температуру и время суток.','读天气预报，根据天气、气温和时间选择图片。',[
+'明天北京会下雪，气温是零下五度。 snow:-5 snow:-2 cloud:-5',
+'上海明天是阴天，气温在十度左右，不会下雨。 cloud:10 rain:10 cloud:18',
+'广州明天是晴天，气温在三十度以上。 sun:32 sun:23 storm:32',
+'明天哈尔滨不会下雪，是晴天，不过很冷，只有零下十二度。 frost:-12 snow:-12 frost:-2',
+'明天大连会刮大风，气温是五度。 wind:5 rain:5 wind:-5',
+'明天南京会下大雨，而且会打雷。气温是二十度。 storm:20 rain:20 storm:12',
+'成都明天上午是晴天，下午会下雨。 sun:18,rain:16 rain:16,sun:18 sun:18,cloud:16',
+'明天北京上午是阴天，气温是零下三度。下午会下雪，气温是零下五度。 cloud:-3,snow:-5 cloud:-3,snow:-1 snow:-5,cloud:-3',
+'上海明天上午会下雨，下午雨会停，太阳也会出来。 rain:12,sun:17 sun:17,rain:12 rain:12,cloud:17',
+'明天广州上午是晴天，下午也许会下雨，还会打雷。 sun:29,storm:25 sun:29,rain:25 storm:25,sun:29',
+'明天上午青岛会刮风，下午是晴天。下午的气温在二十度以上。 wind:16,sun:22 wind:16,sun:18 sun:22,wind:16',
+'明天沈阳的天气会越来越冷。上午下雪，下午还会下雪，气温会从零下二度变到零下八度。 snow:-2,snow:-8 snow:-8,snow:-2 snow:-2,cloud:-8'
+]]]
+let s=0,n=0,all=sections.map(x=>x[4].map(()=>({}))),data=()=>all[s][n],count=a=>a.filter(x=>x.done).length
+const btn=(label,fn,cls='')=>{let b=document.createElement('button');b.innerHTML=label;b.className=cls;b.onclick=fn;return b}
+function info(){
+$('#total').textContent='Выполнено  '+count(all.flat())+' из '+all.flat().length
+$('nav').replaceChildren(...sections.map(([cn,ru],i)=>btn('<span lang="zh">'+cn+'</span>'+ru+(count(all[i])==all[i].length?' ✓':''),()=>go(i,Math.max(0,all[i].findIndex(x=>!x.done))),i==s?'active':'')))
+$('#steps').replaceChildren(...all[s].map((x,i)=>btn(i+1,()=>go(s,i),(i==n?'current ':'')+(x.done?'good':''))))
+$('#prev').disabled=!s&&!n
+$('#next').textContent=count(all.flat())==all.flat().length?'Итог →':n==all[s].length-1?'Далее →':'Дальше →'
+}
+function go(i,j){s=i;n=j;render();if($('article').getBoundingClientRect().top<0)$('article').scrollIntoView()}
+function feedback(ok){$('#status').textContent=ok?'✓ Верно!':'Попробуй ещё раз.';$('#status').style.color=ok?'#087059':'#ae462e'}
+function render(){
+let [,,ru,cn,items]=sections[s],d=data(),box=$('#task')
+$('h2').textContent=ru;$('#cn').textContent=cn;box.replaceChildren();$('#status').textContent='';info()
+if(d.done)feedback(true)
+if(s==1){
+let pairs=items[n].map(x=>x.split(' '));if(!d.order){do{d.order=shuffle(pairs.map((_,i)=>i))}while(d.order.some((k,i)=>i===k))}d.hit??=[]
+box.className='pair'
+for(let i=0;i<pairs.length;i++)for(let side of [0,1]){
+let k=side?d.order[i]:i,hit=d.hit.includes(k)
+let b=btn(pairs[k][side]+(hit?' ✓'+(k+1):''),()=>{
+if(!side){d.sel=k;render();return}
+if(d.sel===undefined){$('#status').textContent='Сначала выбери карточку слева.';return}
+if(d.sel!==k){b.classList.add('bad');feedback(false);setTimeout(()=>b.classList.remove('bad'),650);return}
+d.hit.push(k);delete d.sel;d.done=d.hit.length===pairs.length;render();feedback(true)
+},'zh '+(hit?'good':!side&&d.sel===k?'selected':''))
+b.disabled=hit;box.append(b)
+}return}
+box.className=''
+let [q,a,...rest]=items[n].split(' ')
+if(s==3){
+box.innerHTML='<div class="char" lang="zh">'+q+'</div><form class="entry"><input aria-label="Количество черт" inputmode="numeric" autocomplete="off" maxlength="2" required pattern="[0-9]+"><button class="primary">Проверить</button></form>'
+let input=$('input');if(d.done){input.value=a;input.disabled=true;input.className='good';$('.entry button').disabled=true}
+$('.entry').onsubmit=e=>{e.preventDefault();if(+input.value==+a){d.done=true;render()}else{feedback(false);input.select()}};return}
+box.innerHTML='<div lang="zh" class="prompt '+(s==0?'big':'')+'">'+q.replace('___',d.done?'<span class="good">'+a+'</span>':'＿＿')+'</div>'
+let opts=document.createElement('div'),double=a.includes(',')
+opts.className=s>=4?'gallery'+(double?' double':''):'choices '+(s==0?'latin':'zh')
+d.options??=shuffle([a,...rest])
+d.options.forEach((v,i)=>{
+let label=s<4?v:s==4?art(v):'<div class="duo">'+v.split(',').map((part,k)=>{let [type,t]=part.split(':');return '<div>'+(double?'<div class="zh">'+['上午','下午'][k]+'</div>':'')+art(type)+'<span class="temp">'+(t>0?'+':'−')+Math.abs(t)+' °C</span></div>'}).join('')+'</div>'
+let b=btn(label,()=>{if(v===a){d.done=true;render()}else{feedback(false);b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),650)}},d.done&&v===a?'good':'')
+if(s>=4)b.setAttribute('aria-label','Вариант '+(i+1));b.disabled=!!d.done;opts.append(b)
+});box.append(opts)
+}
+$('#prev').onclick=()=>n?go(s,n-1):go(s-1,all[s-1].length-1)
+$('#next').onclick=()=>{
+if(all.flat().every(d=>d.done)){alert('Все задания выполнены! '+all.flat().length+' из '+all.flat().length);return}
+if(n+1<all[s].length)return go(s,n+1)
+for(let i=1;i<=sections.length;i++){let k=(s+i)%sections.length,j=all[k].findIndex(d=>!d.done);if(j>=0)return go(k,j)}
+}
+$('#reset').onclick=()=>{if(all[s].some(x=>x.done||x.hit?.length)&&!confirm('Сбросить ответы в этом разделе?'))return;all[s]=all[s].map(()=>({}));go(s,0)}
+render()
+</script></html>
