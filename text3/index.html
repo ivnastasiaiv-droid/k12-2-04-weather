@@ -1,0 +1,245 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K12. Часть 2. Урок 4. Работа с текстом 3</title>
+<style>
+@font-face{font-family:Lesson;src:local("KaiTi"),local("楷体"),local("SimKai"),local("Kaiti SC"),local("STKaiti");unicode-range:U+3000-9FFF,U+FF00-FFEF}
+*{box-sizing:border-box}body{margin:0;color:#153957;background:linear-gradient(#e2f2fa,#f6f7f2 650px) fixed;font:16px/1.45 system-ui,sans-serif}main{max-width:1070px;margin:auto;padding:24px 20px}header{position:relative;background:#173f60;color:white;border-radius:26px;overflow:hidden;padding:32px 4%;isolation:isolate}header svg{position:absolute;height:140%;right:0;bottom:-12%;z-index:-2}header:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#173f60 69%,transparent 82%);z-index:-1}
+h1{font-size:clamp(23px,3.3vw,37px);letter-spacing:-.04em;margin:5px 0}strong{color:#ffdc94;letter-spacing:.07em;font-size:14px}#total{font-size:14px;color:#dcf4ff}nav,.choices,.pair,.gallery{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}nav{margin:18px 0;grid-template-columns:repeat(6,1fr);gap:7px}
+button,input{font:inherit;color:inherit}button{background:white;border:1.5px solid #cadde6;border-radius:15px;cursor:pointer;padding:12px 8px;transition:background .15s}button:enabled:hover{border-color:#23828a;background:#edfafa;color:#155869}button:focus-visible,input:focus-visible{outline:3px solid #ffb745}button:disabled{cursor:default}nav button{font-size:13px;font-weight:600;padding:11px 1px}nav span{display:block;font:24px Lesson,KaiTi,serif}button.active,.primary{background:#126e73;color:white;border-color:#126e73}
+article{background:white;padding:26px 4%;border:1px solid #dfeaf0;border-radius:24px;box-shadow:0 12px 32px #1f46620b}h2{font-size:21px;margin:0 0 4px;line-height:1.3}.zh,[lang=zh]{font:normal 28px/1.5 Lesson,KaiTi,STKaiti,serif}#cn{color:#477184;font-size:23px}#steps{display:flex;flex-wrap:wrap;gap:6px;margin:19px 0}#steps button{width:34px;height:34px;font-size:14px;border-radius:11px;padding:0}.current{outline:2px solid #25587d;outline-offset:1px}#task{text-align:center}.prompt{padding:18px 10px;background:#f1f7fa;border-radius:18px;margin:16px 0 20px;font-size:clamp(26px,3.1vw,34px)}.big{font-size:64px;letter-spacing:.1em}.choices button{font-size:30px}.latin button{font:24px Georgia,serif;padding:20px 0}.pair{grid-template-columns:1fr 1fr;max-width:670px;margin:auto;column-gap:7%}.pair button{padding:6px 1px}.selected{background:#fff1cc;border-color:#e7ad45}
+button.good,.good{background:#dff7ec;color:#096553;border-color:#75c5aa}button.bad,.bad{background:#ffede7;color:#9e3b2b;border-color:#ee907d}
+footer,#status,.entry{display:flex;align-items:center;justify-content:center;gap:10px}footer{border-top:1px solid #e6edf2;padding-top:16px;justify-content:space-between}footer button,.primary{padding:12px 20px;font-weight:600}footer button:disabled{opacity:.45}#status{min-height:53px;font-size:15px;font-weight:600;text-align:center}.entry input{width:96px;text-align:center;padding:6px;border:2px solid #a6c4ce;border-radius:13px;font-size:26px}.char{margin:15px auto;font:112px/154px Lesson,KaiTi,serif;background:linear-gradient(90deg,transparent 49.6%,#ecd1c4 50%,transparent 50.4%),linear-gradient(transparent 49.6%,#ecd1c4 50%,transparent 50.4%);border:2px solid #e6baa5;width:158px}.gallery button{padding:5px;border-width:3px;overflow:hidden}.gallery svg{display:block;width:100%;border-radius:10px}.temp{font-size:24px;font-weight:650;display:block;padding:6px}.duo{display:flex;gap:5px}.duo>div{flex:1;min-width:0}.duo .temp{font-size:19px}.duo .zh{font-size:21px}#reset{display:block;margin:16px auto;background:transparent;border:0;color:#527085;font-size:14px}
+@media(max-width:800px){nav{grid-template-columns:repeat(3,1fr)}header svg{right:-70px}header:after{background:linear-gradient(90deg,#173f60 46%,#173f6066)}main{padding:12px}article{padding:20px 14px}.gallery{gap:4px}.gallery button{padding:2px}.choices{gap:5px}.latin button{font-size:20px}.pair button{font-size:23px}.pair{column-gap:4%}}
+@media(max-width:570px){header{padding:19px 14px}header svg{height:100%;right:-40px}header:after{background:linear-gradient(90deg,#173f60 35%,#173f6099)}h1{max-width:65%}nav{margin:10px 0}nav button{padding:5px 0}h2{font-size:18px}#cn{font-size:20px}.gallery{grid-template-columns:1fr 1fr;gap:7px}.gallery.double{grid-template-columns:1fr}.double button{max-width:310px;width:100%;margin:auto}.gallery:not(.double) button:last-child{grid-column:1/3;width:50%;margin:auto}.choices button{font-size:24px}.latin button{font-size:18px}.prompt{font-size:24px}.big{font-size:48px}footer button{padding:10px}.temp{font-size:18px}}
+
+#results{display:block;margin:14px auto 0;padding:9px 24px}
+#report{border:none;background:#f2f8fb;color:#153957;padding:0;width:min(560px,96vw);max-width:96vw;max-height:98dvh;border-radius:22px;box-shadow:0 12px 64px #0e294f40}
+#report::backdrop{background:#102e48d9}
+#paper{background:white;border-radius:20px;overflow:hidden}
+#banner{overflow:hidden;position:relative;background:#173f60;color:white;padding:18px 5%;isolation:isolate}
+#banner svg{position:absolute;height:120%;right:-2%;top:-12%;z-index:-2}
+#banner:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#173f60 65%,transparent 86%);z-index:-1}
+#banner h2{margin:3px 0;font-size:clamp(17px,4.7vw,24px)}
+#banner small{font-size:13px}
+#sheet{padding:14px 5%;font-size:15px}
+#stats{display:flex;align-items:center;gap:6%;margin:0 0 12px}
+#ring{width:102px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#fff 57%,transparent 58%),conic-gradient(#14817b var(--score),#e2edf2 0);font-weight:750;font-size:27px}
+#summary{flex:1}
+#report .kv{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 0}
+#report .kv b{white-space:nowrap;font-variant-numeric:tabular-nums}
+#breakdown{border-top:1px solid #dfeaf0}
+#report .row{display:grid;grid-template-columns:42% 1fr 22%;gap:2%;align-items:center;padding:5px 0}
+.row i{background:linear-gradient(90deg,#218884 var(--score),#e4eef4 var(--score));height:7px;border-radius:8px}
+.row b{text-align:right}
+#report .meta{font-size:13px;color:#49687b}
+#report .note{margin:8px 0 0;font-size:13px;color:#49687b}
+#report .actions{display:flex;justify-content:center;gap:10px;padding:10px}
+#report .actions button{font-size:14px;padding:9px 13px}
+#report .oral{background:#edf7f6;color:#14635f;border-radius:10px;padding:7px 10px;margin-top:8px}
+@media(max-width:480px),(max-height:675px){
+#sheet{font-size:13px;padding:10px 4%}#ring{width:78px;font-size:21px}#report .meta,#report .note{font-size:12px}#report .row{padding:4px 0}#banner{padding:12px 4%}#banner strong,#banner small{font-size:12px}#stats{gap:4%;margin-bottom:7px}#report .actions button{font-size:13px;padding:8px}
+}
+</style>
+<main><header><strong>K12 · Часть 2 · Урок 4</strong><h1>Работа с текстом 3</h1><div id="total"></div></header>
+<nav></nav><article><h2></h2><div id="cn" lang="zh"></div><div id="steps"></div><div id="task"></div><div id="status" role="status"></div><footer><button id="prev">← Назад</button><button id="next" class="primary">Дальше →</button></footer></article><button class="primary" id="results">Мои результаты</button><dialog id="report" aria-label="Результаты"></dialog><button id="reset">Повторить задание</button></main>
+<script>
+const $=s=>document.querySelector(s),shuffle=a=>{a=[...a];for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let uid=0
+function art(kind){
+const id='sky'+uid++,snow=['snow','man','camera','frost'].includes(kind),night=['night','moon','stars'].includes(kind),storm=kind=='storm',rain=storm||kind=='rain',gray=rain||['snow','cloud'].includes(kind),wind=kind=='wind'
+let [top,low]=night?['#172354','#836fb6']:storm?['#37486e','#9fabc3']:gray?['#739abc','#dee9ed']:['#48b3e4','#fff4d8']
+const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',path=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>',group=(x,y,s,body)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+body+'</g>'
+const cloud=(x,y,s,c)=>group(x,y,s,path('M0 0a18 18 0 0 1 4-36a29 29 0 0 1 55-4a22 22 0 0 1 27 16a13 13 0 0 1 0 26Z',c))
+const pine=(x,y,s)=>group(x,y,s,'<path stroke="#745149" stroke-width="6" d="M0 0V-44"/>'+repeat(3,i=>group(0,-12-i*19,1-i*.16,path('M-25 0Q-10-16 0-45Q10-16 25 0Q0 8-25 0',night?'#192f52':'#18675f')+path('M-22-4Q-9-19 0-45Q8-21 22-4L6-10L0-4L-8-10Z',snow?'#fff':night?'#265071':'#39937a'))))
+let sky=night?(kind!='stars'?circle(210,47,26,'#fff2a3')+circle(222,39,23,'url(#'+id+')'):'')+(kind!='moon'?repeat(32,i=>group(8+i*107%289,7+i*47%93,.4+i%4*.19,path('M0-6L1-1L5 0L1 1L0 6L-1 1L-5 0L-1-1Z','#fff2c4'))):''):gray?'':circle(219,50,43,'#fff7b644')+circle(219,50,32,'#fff7b688')+circle(219,50,24,'#ffdb68')
+if(kind=='bow')sky+=repeat(6,i=>'<circle cx="142" cy="158" r="'+(128-i*7)+'" stroke="'+['#ff6e64','#ffa84e','#ffe476','#76ca82','#519ce6','#976bc5'][i]+'" stroke-width="7.5" fill="none"/>')
+if(gray)sky+=repeat(5,i=>cloud(i*73-16,38+i%2*22,1.35,storm?['#465477','#596687'][i%2]:rain?'#7893ae':i%2?'#e1eaf2':'#c6d9e8'))
+else if(!night)sky+=cloud(29,55,.63,'#ffffffdd')+cloud(244,87,.52,'#ffffffcc')
+if(storm)sky+=path('M140 47L105 101H131L107 149L173 80H144L169 47Z','#ffeb83')
+if(wind)sky+='<path d="M15 81H170a14 14 0 1 0-14-14M65 93H229a11 11 0 1 0-11-11M30 105H145a10 10 0 1 1-10 10" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>'
+let house=group(186,111,.87,path('M0 28L31 1H85L105 28V67H0Z','#f3be84')+path('M0 28L31 1L60 28V67H0Z','#ffe4aa')+path('M72 10V-8H84V20Z','#975047')+path('M-8 29L30-5H85L115 29H56L30 6L-1 34Z',snow?'white':'#cf5544')+path('M18 67V37H40V67Z','#864635')+'<rect x="73" y="36" width="18" height="19" fill="#ffdf68" stroke="#925442" stroke-width="4"/><path d="M82 36V55M73 46H91" stroke="#925442" stroke-width="2"/>'+circle(30,22,6,'#ac6543'))
+let ground=path('M0 145L63 81L104 123L168 77L243 139L300 105V220H0Z',night?'#494977':'#80b1c7')+path('M35 110L63 81L85 104L64 96L55 105L51 99ZM138 99L168 77L196 100L169 90L161 96L155 92Z','#ffffffa8')+path('M0 119Q108 168 300 119V220H0Z',snow?'#cee8f6':night?'#33436b':'#6db6a3')+pine(167,164,.61)+house+pine(281,176,1.02)+path('M0 172Q80 136 300 175V220H0Z',snow?'#eefbff':night?'#39487a':'#a2cf76')+path('M211 168Q123 183 197 220H275Q154 183 211 168',snow?'#d4eaf6':night?'#6c6990':'#eed395')+pine(22,183,1.14)+pine(56,188,.78)+path('M0 187Q82 169 183 220H0Z',snow?'white':night?'#24385d':'#65ae75')
+if(kind=='man')ground+=group(122,151,1,'<path d="M-19 6L-46-17M21 5L49-22" stroke="#804432" stroke-width="5"/>'+circle(0,13,35,'#c7e4f6')+circle(-4,10,32,'white')+circle(0,-34,25,'white')+circle(-10,-36,3,'#222846')+circle(7,-36,3,'#222846')+path('M0-32L-27-25L0-25Z','#ff8628')+path('M-24-19Q0-8 23-19L25-7L17-4L28 21L15 25L5-3L-24-7Z','#e84242')+path('M-27-48Q-27-78 0-77Q25-77 27-48Z','#dc4149')+circle(0,-79,7,'white')+circle(0,8,4,'#293654')+circle(0,25,4,'#293654'))
+if(kind=='camera')ground+=group(60,86,1,'<path d="M20 20Q69-71 125 20" fill="none" stroke="#9e442f" stroke-width="8"/><rect x="12" y="6" width="24" height="12" rx="4" fill="#dc5844"/>'+path('M42 20L52 0H93L106 20Z','#283a52')+'<rect y="15" width="150" height="89" rx="14" fill="#20354c"/><rect y="15" width="150" height="29" rx="9" fill="#608296"/><rect x="114" y="23" width="24" height="12" rx="3" fill="#fff1bc"/>'+circle(73,60,44,'#12263a')+circle(73,60,37,'#b3d5da')+circle(73,60,32,'#256082')+circle(73,60,23,'#182c55')+circle(62,48,9,'#95e4ff')+circle(82,68,4,'white'))
+let fx=rain?repeat(62,i=>'<path d="M'+i*79%310+' '+(50+i*61%158)+'l-6 13" stroke="#daefff" stroke-width="2.4" stroke-linecap="round"/>'):kind=='snow'?repeat(65,i=>circle(i*67%300,i*53%182,1.6+i%3,'white')):wind?repeat(9,i=>group(31+i*97%255,60+i*43%98,.8,path('M0 0Q0-15 23-11Q17 4 0 0',i%2?'#f89932':'#dc6531'))):''
+return '<svg viewBox="0 0 300 220" aria-hidden="true"><defs><linearGradient id="'+id+'" x2="0" y2="100%"><stop stop-color="'+top+'"/><stop offset="1" stop-color="'+low+'"/></linearGradient></defs><rect width="300" height="220" fill="url(#'+id+')"/>'+sky+ground+fx+'</svg>'}
+$('header').insertAdjacentHTML('beforeend',art('man'))
+const lines=[
+'今天有点儿冷，你知道今天多少度吗？',
+'零下5度，而且天气预报说今天会下雪。',
+'太好了！我想看下雪。',
+'你以前生活的地方下雪吗？',
+'不下。正是因为以前生活的地方从来没下过雪，所以我特别想看雪。',
+'下雪在东北很正常的，冬天经常可以看到，今后看雪的机会很多。快准备相机吧！也许一会儿就下雪了。']
+const roles=['同学','大叔'], stages=[['读前','До чтения'],['读中','Во время чтения'],['读后','После чтения']]
+const pages=[]
+let stage=0
+function add(label,ru,cn,type,rows,pics=[]){pages.push({stage,label,ru,cn,type,rows,pics,state:{}})}
+add('Разговор','Ответь на вопросы устно.','说一说，回答问题。','oral',['今天你那儿的天气怎么样？多少度？','你喜欢冬天吗？为什么？','你住的地方冬天经常下雪吗？','你见过雪吗？下雪的时候，你想做什么？'],['sun:26','rain:8','snow:-4'])
+add('По картинкам','Рассмотри картинки и предположи, о чём будут говорить герои.','看图，猜一猜他们会说什么。','oral',['这两个地方的天气有什么不同？','一个同学和一位大叔在聊天。你觉得谁想看雪？为什么？','他们为什么要带相机？'],['sun','snow','camera'])
+add('Сочетания','Соедини части выражений. Выбери карточку слева, затем справа.','连一连。先选左边的，再选右边的。','pair',[['零下','五度'],['一台','相机'],['天气','预报'],['看雪的','机会'],['生活在','东北']])
+add('Слова','Вставь подходящее слово.','选词填空。','quiz',[
+['我___住在上海，现在住在北京。','以前','今后','而且'],
+['我___没去过东北，这是第一次。','从来','经常','正常'],
+['这儿冬天下雪很___。','正常','经常','从来'],
+['一个星期有五天都下雨。这里___下雨。','经常','正常','因为'],
+['我不知道他几点来，___一会儿就到了。','也许','而且','从来']])
+stage=1
+add('Диалог','Прочитайте диалог по ролям. Затем поменяйтесь ролями.','分角色朗读对话，然后交换角色再读一遍。','read',[])
+add('Содержание','Выбери правильный ответ по тексту.','根据课文选择正确的答案。','quiz',[
+['同学觉得今天天气怎么样？','有点儿冷。','特别热。','不冷也不热。'],
+['今天多少度？','零下五度。','五度。','零下十五度。'],
+['天气预报说今天会怎么样？','会下雪。','会下雨。','会打雷。'],
+['听了天气预报，同学觉得怎么样？','很高兴。','很害怕。','很难受。'],
+['大叔觉得东北什么时候经常下雪？','冬天。','夏天。','秋天。'],
+['大叔让同学准备什么？','相机。','雨伞。','手机。']])
+add('Кто сказал','Определи, кто это сказал.','这些话是谁说的？','quiz',[3,0,5,4,1,2].map(i=>[i==5?'也许一会儿就下雪了。':i==4?'所以我特别想看雪。':lines[i],roles[i%2],roles[1-i%2]]))
+add('Найди в тексте','Нажми на реплику, в которой есть ответ на вопрос.','读问题，选出能回答问题的那段话。','find',[
+['谁告诉同学今天的气温？',1],['听到要下雪，同学马上说了什么？',2],['大叔怎么问同学以前住的地方的天气？',3],['同学为什么特别想看雪？',4],['大叔为什么觉得今后看雪的机会很多？',5]])
+add('Порядок реплик','Выбирай реплики по порядку, чтобы восстановить диалог.','按课文的顺序选择句子，组成对话。','order',lines)
+stage=2
+add('Верно ли','Определи, соответствует ли утверждение тексту.','判断下面的说法对不对。','quiz',[
+['同学想知道今天的气温。',1],['天气预报说今天会下雨。',0],['同学以前住的地方冬天经常下雪。',0],['听说今天会下雪，同学很高兴。',1],['大叔觉得在东北冬天下雪很正常。',1],['大叔说外面已经下雪了。',0],['大叔觉得同学以后还有很多机会看雪。',1]
+].map(([q,t])=>[q,t?'对':'不对',t?'不对':'对']))
+add('Исправь ошибки','Скажи правильную фразу целиком, затем выбери замену для выделенной части.','先说出正确的句子，再选出合适的词语替换画线部分。','quiz',[
+['今天是<u>五度</u>。','零下五度','零下十度','十五度'],
+['同学以前生活的地方<u>经常下雪</u>。','从来没下过雪','每天都下雪','有时下雪'],
+['大叔说，在东北，<u>夏天</u>经常可以看到雪。','冬天','春天','秋天'],
+['大叔让同学快准备<u>雨伞</u>。','相机','手机','书包'],
+['大叔说，一会儿<u>一定</u>会下雪。','也许','不会','从来']])
+add('Восстанови текст','Восстанови диалог. Выбери слова для каждого пропуска.','选词填空，把对话补充完整。','gaps',[
+['而且','因为','从来'],['以前','今后','而且'],['正是因为','也许','而且'],['从来','今后','正常'],['东北','相机','机会'],['正常','经常','以前'],['经常','正常','而且'],['今后','从来','以前'],['机会','生活','冬天'],['相机','机会','东北'],['也许','从来','而且']])
+add('Вопросы','Ответь устно полными предложениями.','请用完整的句子回答问题。','oral',[
+'同学先问了大叔什么问题？','大叔说今天多少度？天气预报怎么说？','同学以前生活的地方下过雪吗？','为什么同学特别想看雪？','为什么大叔觉得同学今后有很多机会看雪？','大叔为什么让同学快准备相机？','对话结束的时候，已经下雪了吗？你怎么知道的？'])
+add('Пересказ','Представь себя на месте ученика. Перескажи разговор по картинкам от первого лица.','假如你是这位同学，请看图，用“我”来讲一讲今天的事。','oral',[],['cloud:-5','sun','snow','camera'])
+add('Новый диалог','Выберите картинку и разыграйте новый разговор из шести реплик.','选一张图，两个人一起编一段对话，每人说三句话。','oral',['你和朋友周末想去动物园。','明天天气怎么样？你们还去吗？为什么？','你们要准备什么？'],['sun:22','storm:13','snow:-3'])
+let p=0,show=false
+const task=$('#task'),statusBox=$('#status'),make=(tag,cls='',html='')=>{let e=document.createElement(tag);e.className=cls;e.innerHTML=html;return e}
+function button(label,fn,cls='',disabled=false){let b=make('button',cls,label);b.onclick=fn;b.disabled=disabled;return b}
+function feedback(ok,b){if(!ok){let {type,state:d}=pages[p];miss(d,type=='pair'?d.sel:d.n)}statusBox.textContent=ok?'✓ Верно!':'Попробуй ещё раз.';statusBox.style.color=ok?'#087059':'#ae462e';if(!ok&&b){b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),650)}}
+function go(i){p=i;show=false;render();if($('nav').getBoundingClientRect().top<0)$('nav').scrollIntoView()}
+function menu(){
+let current=pages[p]
+$('#total').textContent='Выполнено  '+pages.filter(x=>x.state.done).length+' из '+pages.length
+$('nav').replaceChildren(...stages.map(([zh,ru],i)=>button('<span lang="zh">'+zh+'</span>'+ru,()=>go(pages.findIndex(x=>x.stage==i)),current.stage==i?'active':'')))
+$('#steps').replaceChildren(...pages.map((x,i)=>x.stage==current.stage?button((x.state.done?'✓ ':'')+x.label,()=>go(i),i==p?'active':x.state.done?'good':''):null).filter(Boolean))
+$('#prev').disabled=p==0
+$('#next').textContent=p==pages.length-1?'Итог →':'К заданию →';updateClock(pages.every(x=>x.state.done))
+}
+function dialogue(){let box=make('div','dialogue');lines.forEach((v,i)=>box.append(make('div','line zh','<b>'+roles[i%2]+'</b><span>'+v+'</span>')));return box}
+function render(){
+let {stage,ru,cn,type,rows,pics,state:d}=pages[p]
+$('h2').textContent=ru;$('#cn').textContent=cn;task.replaceChildren();statusBox.textContent=''
+let refresh=()=>{render();feedback(true)}
+if(stage==1&&type!='find'){
+let visible=type=='read'?!show:show
+task.append(button(visible?'Скрыть текст':'Показать текст',()=>{show=!show;render()},'toggle'))
+if(visible)task.append(dialogue())
+}
+if(pics.length){
+let deck=make('div','deck')
+pics.forEach((x,i)=>{let [k,t]=x.split(':'),html=art(k)+(t?'<div class="temp">'+(+t>0?'+':'−')+Math.abs(t)+' °C</div>':'')
+let card=p==pages.length-1?button(html,()=>{d.pic=i;render()},d.pic==i?'selected':''):make('div','',html)
+deck.append(card)})
+task.append(deck)}
+if(type=='oral'||type=='read'){
+rows.forEach((q,i)=>task.append(make('div','say zh','<small>'+(i+1)+'</small>'+q)))
+task.append(button(d.done?'✓ Выполнено':'Отметить как выполненное',()=>{d.done=!d.done;render()},d.done?'good mark':'primary mark'))
+}
+if(type=='pair'){
+d.used??=[];d.perm??=shuffle([0,1,2,3,4]);let grid=make('div','pair')
+rows.forEach((_,i)=>[i,d.perm[i]].forEach((j,side)=>{
+let hit=d.used.includes(j)
+grid.append(button(rows[j][side]+(hit?' ✓'+(j+1):''),e=>{
+if(!side){d.sel=j;render();return}
+if(d.sel==null){statusBox.textContent='Выбери карточку слева.';return}
+if(d.sel!==j)return feedback(false,e.currentTarget)
+d.used.push(j);d.sel=null;d.done=d.used.length===rows.length;refresh()
+},'zh '+(hit?'good':d.sel===j&&!side?'selected':''),hit))
+}));task.append(grid)}
+if(type=='order'){
+d.perm??=shuffle(rows);d.n??=0
+let list=make('div','stack')
+rows.slice(0,d.n).forEach((r,i)=>list.append(make('div','good zh line','<b>'+roles[i%2]+'</b><span>'+r+'</span>')))
+d.perm.filter(r=>rows.indexOf(r)>=d.n).forEach(r=>list.append(button(r,e=>{
+if(r!==rows[d.n])return feedback(false,e.currentTarget)
+d.done=++d.n===rows.length;refresh()
+},'zh')))
+task.append(list)}
+if(['quiz','find','gaps'].includes(type)){
+d.n??=0;d.hit??=[];d.opts??=rows.map(r=>shuffle(type=='gaps'?r:r.slice(1)))
+let n=d.n,locked=d.hit.includes(n),row=rows[n],ans=type=='gaps'?row[0]:row[1]
+let dots=make('div','dots')
+rows.forEach((_,i)=>dots.append(button(i+1,()=>{d.n=i;render()},(i==n?'current ':'')+(d.hit.includes(i)?'good':''))))
+task.append(dots)
+function attempt(v,b){if(v!==ans)return feedback(false,b);d.hit.push(n);d.done=d.hit.length==rows.length;refresh()}
+if(type=='gaps'){
+let box=dialogue(),k=0
+for(let span of box.querySelectorAll('span')){
+let str=span.textContent;span.replaceChildren()
+while(k<rows.length&&str.includes(rows[k][0])){
+let j=k++,word=rows[j][0],pos=str.indexOf(word)
+span.append(str.slice(0,pos),button(d.hit.includes(j)?word:'（'+(j+1)+'）',()=>{d.n=j;render()},'zh blank '+(d.hit.includes(j)?'good':j===n?'selected':'')))
+str=str.slice(pos+word.length)}
+span.append(str)}
+task.append(box)
+}else task.append(make('div','prompt zh',locked?row[0].replace('___',ans).replace(/<u>.*?<\/u>/,ans):row[0]))
+let opts=make('div',type=='find'?'stack':'options')
+if(type=='find')lines.forEach((r,i)=>opts.append(button(r,e=>attempt(i,e.currentTarget),'zh '+(locked&&i===ans?'good':''),locked)))
+else (row.length===3&&row.includes('对')?['对','不对']:d.opts[n]).forEach(v=>opts.append(button(v,e=>attempt(v,e.currentTarget),'zh '+(locked&&v===ans?'good':''),locked)))
+task.append(opts)
+if(locked&&!d.done)task.append(button(type=='gaps'?'К следующему пропуску →':'Следующий вопрос →',()=>{do{d.n=(d.n+1)%rows.length}while(d.hit.includes(d.n));render()},'primary mark'))
+}
+menu()
+}
+$('#prev').onclick=()=>go(p-1)
+$('#next').onclick=()=>{if(finished||p===pages.length-1)return report();go(p+1)}
+$('#reset').onclick=()=>{let x=pages[p];if((x.state.done||x.state.errors||x.state.hit?.length||x.state.used?.length||x.state.n)&&!confirm('Сбросить ответы и ошибки этого задания?'))return;x.state={};go(p)}
+function collect(){
+ let groups=stages.map(x=>tally(x[1])),oral=0,marked=0
+ for(let {stage,type,state:d,rows} of pages){
+ if(type==='read'||type==='oral'){oral++;if(d.done)marked++;continue}
+ rows.forEach((_,i)=>record(groups[stage],d,i,type==='order'?d.n>i:(d.used||d.hit||[]).includes(i)))
+ }
+ return {groups,oral:marked+' / '+oral,completed:pages.filter(x=>x.state.done).length,units:pages.length}
+}
+
+let started=Date.now(),finished=null
+function miss(d,key){d.errors??={};d.errors[key]=(d.errors[key]||0)+1}
+function tally(name){return {name,total:0,correct:0,errors:0,done:0}}
+function record(dst,d,key,done){
+ let wrong=d.errors?.[key]||0
+ dst.total++;dst.errors+=wrong
+ if(done){dst.done++;if(!wrong)dst.correct++}
+}
+function updateClock(complete){
+ if(complete)finished??=Date.now()
+ else finished=null
+ $('#results').textContent=complete?'Итоги →':'Мои результаты'
+ if(complete)$('#next').textContent='Итоги →'
+}
+function report(){
+ const {groups,oral,completed,units}=collect()
+ const sum=k=>groups.reduce((a,g)=>a+g[k],0)
+ const total=sum('total'),right=sum('correct'),wrong=sum('errors'),left=total-sum('done')
+ const pct=(a,b)=>Math.round(a*100/b)+'%'
+ let score=pct(right,total),end=new Date(finished??Date.now()),seconds=Math.floor((+end-started)/1000)
+ let time=[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(x=>String(x).padStart(2,'0')).join(':')
+ const kv=(a,b,c='')=>'<div class="kv '+c+'"><span>'+a+'</span><b>'+b+'</b></div>'
+ $('#report').innerHTML='<div id="paper"><div id="banner">'+art('man')+'<strong>K12 · Часть 2 · Урок 4</strong><h2>'+$('h1').textContent+'</h2><small>'+(finished?'Итоги':'Промежуточный результат')+' · '+end.toLocaleDateString('ru-RU')+'</small></div><div id="sheet">'+
+ '<div id="stats"><div id="ring" style="--score:'+score+'">'+score+'</div><div id="summary">'+kv('С первой попытки',right+' / '+total)+kv('Ошибок',wrong)+kv('Время',time)+'</div></div>'+
+ '<div id="breakdown">'+kv('Раздел','С первого раза','meta')+groups.map(g=>'<div class="row"><span>'+g.name+'</span><i style="--score:'+pct(g.correct,g.total)+'"></i><b>'+g.correct+' / '+g.total+'</b></div>').join('')+'</div>'+
+ kv('Выполнено заданий',completed+' / '+units)+(left?kv('Осталось ответов',left):'')+
+ (oral?kv('Устно и по ролям',oral,'oral'):'')+
+ '<p class="note">'+(oral?'Устные задания отмечаются самостоятельно и не влияют на процент. ':'Каждая пара считается отдельным ответом. ')+'Ошибки включают все неверные попытки.</p></div></div>'+
+ '<div class="actions"><button id="backTo">Вернуться</button><button class="primary" id="restart">Пройти ещё раз</button></div>'
+ $('#backTo').onclick=()=>$('#report').close()
+ $('#restart').onclick=()=>{if(confirm('Начать заново? Все результаты будут сброшены.'))location.reload()}
+ $('#report').showModal();$('#report').scrollTop=0
+}
+$('#results').onclick=report
+render()
+</script>
+<style>
+nav{grid-template-columns:repeat(3,1fr)}#steps button{width:auto;height:auto;padding:7px 12px}.deck{display:flex;gap:12px;margin:16px auto;justify-content:center}.deck>*{flex:1;min-width:0;background:#f1f7fa;border-radius:16px;overflow:hidden;padding:0}.deck svg{width:100%;display:block}.deck button.selected{outline:3px solid #e3aa38}.say,.line,.stack button{text-align:left;padding:10px 16px;border-radius:14px;margin:9px 0}.say,.line{display:flex;align-items:baseline;gap:14px;background:#eff7fa}.say small{font:600 16px system-ui;color:#147278}.line b{font-weight:normal;color:#11716e;flex:none}.line:nth-child(even):not(.good){background:#fff6e4}.line:nth-child(even) b{color:#98512b}.line.good{background:#dff7ec}.mark,.toggle{margin:12px auto}.toggle{display:block;color:#126e73;padding:7px 14px}.options,.dots{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:15px auto}.options button{flex:1 1 125px}.dots button{width:36px;padding:6px;border-radius:10px}.stack button{width:100%;display:block;font-size:25px}.blank{padding:0 6px;border-radius:8px;line-height:1.15;font-size:25px}.blank.selected{outline:2px solid #eaac39}u{text-decoration-color:#c56839;text-underline-offset:6px}.dialogue{margin:12px auto}.line span{min-width:0}
+@media(max-width:620px){.line,.say,.stack button,.options button,.blank{font-size:22px;padding:7px;gap:6px}.blank{padding:0 3px}.deck{gap:5px;flex-wrap:wrap}.deck>*{flex-basis:40%}.deck>*:last-child:nth-child(3){max-width:50%}#steps button{font-size:13px;padding:6px 8px}nav button{font-size:12px}.dots{gap:6px}}
+</style></html>
