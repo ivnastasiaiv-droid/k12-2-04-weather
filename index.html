@@ -63,6 +63,26 @@ if(kind=='camera')ground+=group(60,86,1,'<path d="M20 20Q69-71 125 20" fill="non
 let fx=rain?repeat(62,i=>'<path d="M'+i*79%310+' '+(50+i*61%158)+'l-6 13" stroke="#daefff" stroke-width="2.4" stroke-linecap="round"/>'):kind=='snow'?repeat(65,i=>circle(i*67%300,i*53%182,1.6+i%3,'white')):wind?repeat(9,i=>group(31+i*97%255,60+i*43%98,.8,path('M0 0Q0-15 23-11Q17 4 0 0',i%2?'#f89932':'#dc6531'))):''
 return '<svg viewBox="0 0 300 220" aria-hidden="true"><defs><linearGradient id="'+id+'" x2="0" y2="100%"><stop stop-color="'+top+'"/><stop offset="1" stop-color="'+low+'"/></linearGradient></defs><rect width="300" height="220" fill="url(#'+id+')"/>'+sky+ground+fx+'</svg>'}
 $('header').insertAdjacentHTML('beforeend',art('man'))
+function weather(k){
+const bg={sun:'#fff1c8',rain:'#deefff',cloud:'#e6edf5',wind:'#d8f6f1',snow:'#dbeaff',windyRain:'#d8f0fc',camera:'#ffeadc'}
+if(!bg[k])throw Error(k)
+const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const group=(spec,body)=>'<g transform="'+spec+'">'+body+'</g>'
+const strokes=(d,c,w)=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" fill="none"/>'
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const cloud='<path d="M75 132a34 34 0 0 1 4-68a48 48 0 0 1 90-12a38 38 0 0 1 52 24a28 28 0 1 1 2 56Z" fill="#7394b6"/><path d="M75 120a28 28 0 0 1 8-55a46 46 0 0 1 86-15a36 36 0 0 1 49 25a23 23 0 0 1 5 45Z" fill="#a5bdd6"/>'
+const wind=strokes('M45 88H167a25 25 0 1 0-25-25M74 116H226a19 19 0 1 0-19-19M43 144H163a23 23 0 1 1-23 23','#137c83',12)
+const drops=repeat(5,i=>strokes('M'+(80+37*i)+' '+(148+13*(i%2))+'l-13 30','#1f7bc6',10))
+const flakes=repeat(3,i=>group('translate('+(88+62*i)+' '+(161+i%2*17)+')',repeat(6,j=>group('rotate('+60*j+')',strokes('M0 0V-22M-7-15L0-10L7-15','#3166ad',4)))))
+let drawing={
+sun:repeat(12,i=>group('rotate('+i*30+' 150 110)',strokes('M150 17V37','#f49a17',11)))+circle(150,110,59,'#ffb21f')+circle(146,105,52,'#ffd44a'),
+cloud:group('translate(0 26)',cloud),
+rain:cloud+drops,snow:cloud+flakes,wind,
+windyRain:group('translate(4 18) scale(.67)',cloud+drops)+group('translate(124 62) scale(.66)',wind),
+camera:'<rect x="51" y="46" width="38" height="22" rx="6" fill="#e86b4a"/><path d="M98 68L115 35H182L201 68" fill="#294965"/><rect x="30" y="59" width="240" height="133" rx="20" fill="#234260"/><rect x="30" y="59" width="240" height="48" rx="18" fill="#6285a2"/><rect x="213" y="73" width="39" height="19" rx="5" fill="#ffefb0"/>'+circle(146,125,62,'#142d46')+circle(146,125,52,'#b1e6e5')+circle(146,125,44,'#25749a')+circle(146,125,32,'#223b64')+circle(130,108,11,'#ccf6ff')+circle(160,139,5,'#fff')
+}
+return '<svg viewBox="0 0 300 220" aria-hidden="true"><rect width="300" height="220" fill="'+bg[k]+'"/>'+drawing[k]+'</svg>'
+}
 const sections=[
 ['拼音','Пиньинь','Выбери правильный пиньинь.','选出正确的拼音。',[
 '而且 érqiě érqiè ěrqiě','以前 yǐqián yìqián yǐqiǎn','生活 shēnghuó shēnhuó shénghuò','正是 zhèngshì zhēngshì zhèngshí','因为 yīnwèi yǐnwèi yīnwěi','东北 Dōngběi Dòngběi Dōngbèi','正常 zhèngcháng zhēngcháng zhèngchǎng','冬天 dōngtiān dòngtiān dōngtián','经常 jīngcháng jīncháng jǐngcháng','今后 jīnhòu jīnghòu jīnhóu','机会 jīhuì jǐhuì jīhuí','相机 xiàngjī xiāngjī xiàngjí','也许 yěxǔ yèxǔ yěxú','从来 cónglái cōnglái cónglǎi']],
@@ -95,30 +115,30 @@ const sections=[
 ['笔画','Черты','Посчитай черты в иероглифе и введи число.','数一数，这个汉字有几画？写出数字。',[
 '而 6','且 5','以 4','前 9','生 5','活 9','正 5','是 9','因 6','为 4','东 5','北 5','常 11','冬 5','天 4','经 8','今 4','后 6','机 6','会 6','相 9','也 3','许 6']],
 ['选图片','Картинки','Подбери картинку к предложению.','读句子，选出合适的图片。',[
-'雪停了，房子前面有一个雪人。 man camera snow',
-'我的相机在雪地上。 camera man frost',
-'雨停了，天上有一道漂亮的彩虹。 bow storm sun',
-'今天晚上能看到月亮和很多星星。 night moon stars',
-'外面刮风了，树叶都飞起来了。 wind cloud rain',
-'我很怕打雷，妈妈说一会儿就好了。 storm rain cloud',
+'看，外面下雪了！ snow rain sun',
+'快准备相机吧！ camera wind cloud',
+'今天是晴天，天气很好。 sun snow rain',
+'今天很冷，零下五度。 snow:-5 rain:10 sun:25',
+'今天刮风，有点儿冷。 wind rain snow',
+'外面下雨了，我们不去动物园了。 rain cloud sun',
 '今天是阴天，不过没下雨。 cloud rain sun',
-'东北的冬天经常下雪。看，现在又下雪了！ snow frost rain',
-'今天是晴天，没有刮风，也没有下雨。 sun wind cloud',
-'晚上能看到很多星星，可是看不到月亮。 stars moon night'
+'东北的冬天经常下雪。 snow wind cloud',
+'今天是晴天，气温是二十度。 sun:20 sun:30 rain:20',
+'今天刮风，而且还下雨。 windyRain wind rain'
 ]],
-['天气预报','Прогноз погоды','Прочитай прогноз и выбери картинку. Учитывай температуру и время суток.','读天气预报，根据天气、气温和时间选择图片。',[
-'明天北京会下雪，气温是零下五度。 snow:-5 snow:-2 cloud:-5',
-'上海明天是阴天，气温在十度左右，不会下雨。 cloud:10 rain:10 cloud:18',
-'广州明天是晴天，气温在三十度以上。 sun:32 sun:23 storm:32',
-'明天哈尔滨不会下雪，是晴天，不过很冷，只有零下十二度。 frost:-12 snow:-12 frost:-2',
-'明天大连会刮大风，气温是五度。 wind:5 rain:5 wind:-5',
-'明天南京会下大雨，而且会打雷。气温是二十度。 storm:20 rain:20 storm:12',
-'成都明天上午是晴天，下午会下雨。 sun:18,rain:16 rain:16,sun:18 sun:18,cloud:16',
-'明天北京上午是阴天，气温是零下三度。下午会下雪，气温是零下五度。 cloud:-3,snow:-5 cloud:-3,snow:-1 snow:-5,cloud:-3',
-'上海明天上午会下雨，下午雨会停，太阳也会出来。 rain:12,sun:17 sun:17,rain:12 rain:12,cloud:17',
-'明天广州上午是晴天，下午也许会下雨，还会打雷。 sun:29,storm:25 sun:29,rain:25 storm:25,sun:29',
-'明天上午青岛会刮风，下午是晴天。下午的气温在二十度以上。 wind:16,sun:22 wind:16,sun:18 sun:22,wind:16',
-'明天沈阳的天气会越来越冷。上午下雪，下午还会下雪，气温会从零下二度变到零下八度。 snow:-2,snow:-8 snow:-8,snow:-2 snow:-2,cloud:-8'
+['天气预报','Прогноз погоды','Прочитай прогноз и выбери картинку. Учитывай температуру и время суток.','读天气预报，选出合适的图片。',[
+'明天会下雪，气温是零下五度。 snow:-5 snow:-2 cloud:-5',
+'明天是阴天，气温在十度左右，不会下雨。 cloud:10 rain:10 cloud:18',
+'明天是晴天，气温在三十度以上。 sun:32 sun:23 rain:32',
+'明天是晴天，不过很冷，只有零下十二度。 sun:-12 snow:-12 sun:-2',
+'明天会刮风，气温是五度。 wind:5 rain:5 wind:-5',
+'明天会下雨，气温在二十度左右。 rain:20 sun:20 rain:10',
+'明天上午是晴天，下午会下雨。 sun:18,rain:16 rain:16,sun:18 sun:18,cloud:16',
+'明天上午是阴天，零下三度。下午会下雪，零下五度。 cloud:-3,snow:-5 cloud:-3,snow:-1 snow:-5,cloud:-3',
+'明天上午会下雨，下午是晴天。 rain:12,sun:17 sun:17,rain:12 rain:12,cloud:17',
+'明天上午是晴天，下午会下雨。下午的气温在二十五度左右。 sun:29,rain:25 sun:29,rain:15 rain:25,sun:29',
+'明天上午会刮风，下午是晴天。下午的气温在二十度以上。 wind:16,sun:22 wind:16,sun:12 sun:22,wind:16',
+'明天会越来越冷。上午下雪，零下二度。下午还会下雪，零下八度。 snow:-2,snow:-8 snow:-8,snow:-2 snow:-2,cloud:-8'
 ]]]
 let s=0,n=0,all=sections.map(x=>x[4].map(()=>({}))),data=()=>all[s][n],count=a=>a.filter(x=>x.done).length
 const btn=(label,fn,cls='')=>{let b=document.createElement('button');b.innerHTML=label;b.className=cls;b.onclick=fn;return b}
@@ -159,7 +179,7 @@ let opts=document.createElement('div'),double=a.includes(',')
 opts.className=s>=4?'gallery'+(double?' double':''):'choices '+(s==0?'latin':'zh')
 d.options??=shuffle([a,...rest])
 d.options.forEach((v,i)=>{
-let label=s<4?v:s==4?art(v):'<div class="duo">'+v.split(',').map((part,k)=>{let [type,t]=part.split(':');return '<div>'+(double?'<div class="zh">'+['上午','下午'][k]+'</div>':'')+art(type)+'<span class="temp">'+(t>0?'+':'−')+Math.abs(t)+' °C</span></div>'}).join('')+'</div>'
+let label=s<4?v:s==4&&!v.includes(':')?weather(v):'<div class="duo">'+v.split(',').map((part,k)=>{let [type,t]=part.split(':');return '<div>'+(double?'<div class="zh">'+['上午','下午'][k]+'</div>':'')+weather(type)+'<span class="temp">'+(t>0?'+':'−')+Math.abs(t)+' °C</span></div>'}).join('')+'</div>'
 let b=btn(label,()=>{if(v===a){d.done=true;render()}else{feedback(false);b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),650)}},d.done&&v===a?'good':'')
 if(s>=4)b.setAttribute('aria-label','Вариант '+(i+1));b.disabled=!!d.done;opts.append(b)
 });box.append(opts)
