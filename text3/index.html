@@ -82,6 +82,35 @@ camera:'<rect x="51" y="46" width="38" height="22" rx="6" fill="#e86b4a"/><path 
 return '<svg viewBox="0 0 300 220" aria-hidden="true"><rect width="300" height="220" fill="'+bg[k]+'"/>'+drawing[k]+'</svg>'
 }
 
+function street(kind){
+const winter=kind!=='summer',talk=kind==='talk',w=talk?760:430
+const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const rect=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'
+const oval=(x,y,a,b,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+c+'"/>'
+const path=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>'
+const group=(t,body)=>'<g transform="'+t+'">'+body+'</g>'
+const line=(d,c,n)=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+n+'" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+const dark='#233c54',white='#fffefa',skin='#ffcca1',hair='#342f39',coral='#e5503e',id='city'+uid++
+let sky='<defs><linearGradient id="'+id+'" x2="0" y2="100%"><stop stop-color="'+(winter?'#84b5d5':'#43b9e8')+'"/><stop offset="1" stop-color="#f8fbeb"/></linearGradient></defs>'+rect(0,0,w,300,'url(#'+id+')')
+if(!winter)sky+=oval(73,56,47,47,'#ffffff50')+oval(73,56,34,34,'#ffd04c')
+sky+=repeat(talk?4:2,i=>group('translate('+(winter?18+i*205:155+i*186)+' '+(i%2?54:24)+')',oval(48,22,32,21,'#ffffffbb')+rect(0,19,119,21,'#ffffffbb',11)))
+let town=repeat(talk?11:7,i=>{let h=[122,81,106,135,90,113,83][i%7],c=['#578aa5','#ec9267','#467d95','#dfa654'][i%4]
+return group('translate('+(i*76-11)+' '+(229-h)+')',rect(0,0,72,h,c)+rect(-3,-5,78,10,winter?white:dark,4)+repeat(6,j=>rect(10+(j%3)*20,13+Math.floor(j/3)*26,12,17,(j+i)%3?'#d7f0f3':'#ffdf95',2))+rect(23,h-30,25,30,dark))})
+town+=rect(0,223,w,77,winter?'#eff8ff':'#fae3b1')+rect(0,233,w,4,winter?'#c6e4f6':'#eccd96')
+town+=repeat(talk?4:3,i=>group('translate('+[43,w-45,w-124,132][i]+' 230)',rect(-6,-75,12,78,'#895741')+(winter?repeat(3,j=>path('M0 '+(-125+j*30)+'l'+(-29-j*6)+' 54h'+(58+j*12)+'Z','#32847e')+path('M0 '+(-125+j*30)+'l'+(-21-j*4)+' 38l16-6l8 6l12-5l'+(6+j*4)+' 5Z',white)):oval(0,-80,42,63,'#25906f')+oval(-13,-100,27,38,'#60bd62'))))
+if(winter&&!talk)town+=repeat(74,i=>oval(i*103%430,i*47%240,2+i%3,2+i%3,white))
+function person(boy){
+const coat=boy?'#137b8a':'#314d77',scarf=boy?'#ffbf3e':'#d65b38'
+let face=oval(0,0,45,49,skin)+oval(-43,6,9,12,skin)+oval(41,6,9,12,skin)+path('M-42 7Q-57-22-40-45Q-20-70 20-56Q52-52 50-16Q27-13 13-34Q7-19-20-14L-28 4Z',hair)
+face+=oval(2,0,4.2,6,dark)+oval(32,-1,4,6,dark)+line('M-5-12Q2-17 9-14M26-14Q31-18 37-14',hair,3)+oval(-9,15,10,5,'#f8aa83')+path('M19 3L24 12L17 13','#e59773')+path('M8 20Q21 24 31 18Q24 38 8 20','#913d3a')
+if(boy)face+=path('M-50-30Q-49-81-4-78Q44-77 47-31Z',coral)+rect(-52,-42,104,19,'#ff7651',9)+oval(-12,-79,13,13,'#fff1d2')
+else face+=line('M-16-3L-35-9M16-3L21-3',dark,3)+'<g fill="none" stroke="#29384b" stroke-width="3"><rect x="-13" y="-9" width="29" height="20" rx="8"/><rect x="21" y="-10" width="24" height="20" rx="8"/></g>'
+let body=path('M-78 207L-66 89Q-62 52-28 43H30Q67 54 72 109L78 207Z',coat)+line('M0 66V200','#ffffff68',4)+rect(-44,40,90,25,scarf,12)+rect(-32,53,21,63,scarf,6)
+if(boy)body+=line('M-30 65L-4 129H47L34 64',dark,5)+rect(-15,104,59,15,dark,5)+rect(-31,116,100,61,'#162f47',9)+rect(-31,116,100,18,'#729bb1',6)+rect(43,120,14,9,white,2)+oval(18,145,27,27,'#ddebf1')+oval(18,145,22,22,dark)+oval(18,145,16,16,'#3e87a1')+oval(12,138,6,6,white)+line('M-57 108Q-76 169-33 155','#1a95a3',30)+oval(-29,148,15,19,skin)+oval(69,147,14,19,skin)
+else body+=line('M54 91Q78 158 116 84','#416592',36)+oval(118,72,16,20,skin)+line('M123 71L130 39M111 73L100 61',skin,11)
+return group(boy?'translate(246 130) scale(.93)':'translate(511 96) scale(-1.16 1.16)',body+face)}
+if(talk)town+=person(false)+person(true)
+return '<svg viewBox="0 0 '+w+' 300" aria-hidden="true">'+sky+town+'</svg>'}
 const lines=[
 '今天有点儿冷，你知道今天多少度吗？',
 '零下5度，而且天气预报说今天会下雪。',
@@ -93,8 +122,9 @@ const roles=['同学','大叔'], stages=[['读前','До чтения'],['读中
 const pages=[]
 let stage=0
 function add(label,ru,type,rows,pics=[]){pages.push({stage,label,ru,type,rows,pics,state:{}})}
-add('Разговор','Ответьте на вопросы устно.','oral',['今天天气怎么样？今天多少度？','你喜欢冬天吗？为什么？','你生活的地方冬天经常下雪吗？','你见过雪吗？下雪的时候，你想做什么？'],['sun:26','rain:8','snow:-4'])
-add('По картинкам','Рассмотрите картинки. Предположите, о чём будут говорить ученик и его собеседник.','oral',['哪儿冷？哪儿热？','同学想看雪吗？为什么？','他为什么要准备相机？'],['sun','snow','camera'])
+add('Погода','Рассмотрите три картинки. Назовите погоду и температуру на каждой из них. Затем ответьте на вопросы.','oral',['哪儿最冷？哪儿最热？','哪儿下雨？哪儿下雪？','你喜欢什么天气？为什么？'],['sun:26','rain:8','snow:-4'])
+add('Два города','Сравните погоду в двух городах. Ответьте на вопросы.','oral',['哪儿下雪了？哪儿是晴天？','你想在哪儿生活？为什么？','你以前见过雪吗？'],['summer:28','winter:-5'])
+add('О чём разговор?','Рассмотрите картинку. Предположите, о чём говорят школьник и мужчина. Придумайте первую реплику каждого.','oral',['天气冷吗？','谁有相机？','他们在说什么？'],['talk'])
 add('Сочетания','Соедините части выражений. Выберите карточку слева, затем карточку справа.','pair',[['零下','五度'],['快准备','相机'],['天气','预报'],['看雪的','机会'],['生活在','东北']])
 add('Слова','Вставьте подходящее слово.','quiz',[
 ['我___在北京生活，现在在东北生活。','以前','今后','而且'],
@@ -104,17 +134,17 @@ add('Слова','Вставьте подходящее слово.','quiz',[
 ['我不知道他几点来，___一会儿就到了。','也许','而且','从来']])
 stage=1
 add('Диалог','Прочитайте диалог по ролям. Затем поменяйтесь ролями и прочитайте его ещё раз.','read',[])
-add('Содержание','Выберите правильный ответ по тексту.','quiz',[
+add('Содержание','Прочитайте вопрос и выберите правильный ответ по тексту.','quiz',[
 ['同学觉得今天天气怎么样？','有点儿冷。','特别热。','不冷也不热。'],
 ['今天多少度？','零下五度。','五度。','零下十五度。'],
 ['天气预报说今天会怎么样？','会下雪。','会下雨。','会刮风。'],
 ['听说今天会下雪，同学怎么说？','太好了！','我怕冷。','我不想看雪。'],
 ['大叔说，东北的冬天经常下雪吗？','经常下雪。','从来不下雪。','每天都下雨。'],
 ['大叔让同学做什么？','准备相机。','去动物园。','看天气预报。']])
-add('Кто сказал','Определите, кто произнёс эту реплику.','quiz',[3,0,5,4,1,2].map(i=>[i==5?'也许一会儿就下雪了。':i==4?'所以我特别想看雪。':lines[i],roles[i%2],roles[1-i%2]]))
+add('Кто сказал','Определите, кому принадлежит реплика.','quiz',[3,0,5,4,1,2].map(i=>[i==5?'也许一会儿就下雪了。':i==4?'所以我特别想看雪。':lines[i],roles[i%2],roles[1-i%2]]))
 add('Найдите в тексте','Нажмите на реплику, в которой есть ответ на вопрос.','find',[
 ['今天多少度？',1],['听说今天会下雪，同学怎么说？',2],['大叔问了同学什么？',3],['同学为什么特别想看雪？',4],['大叔让同学准备什么？',5]])
-add('Порядок реплик','Выберите реплики в том порядке, в котором они звучат в диалоге.','order',lines)
+add('Порядок реплик','Восстановите диалог. Нажимайте на реплики по порядку.','order',lines)
 stage=2
 add('Верно ли','Определите, соответствует ли утверждение тексту.','quiz',[
 ['同学想知道今天多少度。',1],['天气预报说今天会下雨。',0],['同学以前生活的地方经常下雪。',0],['听说今天会下雪，同学很高兴。',1],['大叔觉得在东北冬天下雪很正常。',1],['大叔说今天不会下雪。',0],['大叔说，同学今后看雪的机会很多。',1]
@@ -127,7 +157,7 @@ add('Исправьте ошибки','Произнесите исправлен
 ['大叔说，同学今后看雪的机会<u>很少</u>。','很多','不多','越来越少']])
 add('Восстановите текст','Восстановите диалог. Выберите подходящее слово или выражение для каждого пропуска.','gaps',[
 ['而且','因为','从来'],['以前','今后','而且'],['正是因为','也许','而且'],['从来','今后','正常'],['东北','相机','机会'],['正常','经常','以前'],['经常','正常','而且'],['今后','从来','以前'],['机会','生活','冬天'],['相机','机会','东北'],['也许','从来','而且']])
-add('Вопросы','Ответьте устно полными предложениями.','oral',[
+add('Вопросы','Ответьте на вопросы устно, полными предложениями.','oral',[
 '同学想知道什么？','大叔说今天多少度？天气预报怎么说？','同学以前生活的地方下过雪吗？','同学为什么特别想看雪？','东北的冬天经常下雪吗？','大叔为什么让同学快准备相机？','同学今后看雪的机会多吗？为什么？'])
 add('Пересказ','Представьте себя на месте ученика. Перескажите разговор от первого лица с опорой на картинки.','oral',[],['cloud:-5','sun','snow','camera'])
 add('Новый диалог','Выберите картинку с прогнозом на выходные. Разыграйте разговор о походе в зоопарк. Произнесите по три реплики каждый.','oral',['你和朋友周末想去动物园。','周末天气怎么样？你们还去吗？为什么？','你们要准备什么？'],['sun:22','rain:13','snow:-3'])
@@ -142,7 +172,7 @@ $('#total').textContent='Выполнено  '+pages.filter(x=>x.state.done).len
 $('nav').replaceChildren(...stages.map(([zh,ru],i)=>button('<span lang="zh">'+zh+'</span>'+ru,()=>go(pages.findIndex(x=>x.stage==i)),current.stage==i?'active':'')))
 $('#steps').replaceChildren(...pages.map((x,i)=>x.stage==current.stage?button((x.state.done?'✓ ':'')+x.label,()=>go(i),i==p?'active':x.state.done?'good':''):null).filter(Boolean))
 $('#prev').disabled=p==0
-$('#next').textContent=p==pages.length-1?'Итог →':'К заданию →';updateClock(pages.every(x=>x.state.done))
+$('#next').textContent=p==pages.length-1?'Итог →':'Далее →';updateClock(pages.every(x=>x.state.done))
 }
 function dialogue(){let box=make('div','dialogue');lines.forEach((v,i)=>box.append(make('div','line zh','<b>'+roles[i%2]+'</b><span>'+v+'</span>')));return box}
 function render(){
@@ -155,9 +185,9 @@ task.append(button(visible?'Скрыть текст':'Показать текс�
 if(visible)task.append(dialogue())
 }
 if(pics.length){
-let deck=make('div','deck')
-pics.forEach((x,i)=>{let [k,t]=x.split(':'),html=weather(k)+(t?'<div class="temp">'+(+t>0?'+':'−')+Math.abs(t)+' °C</div>':'')
-let card=p==pages.length-1?button(html,()=>{d.pic=i;render()},d.pic==i?'selected':''):make('div','',html)
+let deck=make('div','deck'+(pics[0]==='talk'?' scene':''))
+pics.forEach((x,i)=>{let [k,t]=x.split(':'),html=(['summer','winter','talk'].includes(k)?street(k):weather(k))+(t?'<div class="temp">'+(+t>0?'+':'−')+Math.abs(t)+' °C</div>':'')
+if(p<2)html='<span class="number">'+(i+1)+'</span>'+html;let card=p==pages.length-1?button(html,()=>{d.pic=i;render()},d.pic==i?'selected':''):make('div','',html)
 deck.append(card)})
 task.append(deck)}
 if(type=='oral'||type=='read'){
@@ -261,4 +291,4 @@ render()
 <style>
 nav{grid-template-columns:repeat(3,1fr)}#steps button{width:auto;height:auto;padding:7px 12px}.deck{display:flex;gap:12px;margin:16px auto;justify-content:center}.deck>*{flex:1;min-width:0;background:#f1f7fa;border-radius:16px;overflow:hidden;padding:0}.deck svg{width:100%;display:block}.deck button.selected{outline:3px solid #e3aa38}.say,.line,.stack button{text-align:left;padding:10px 16px;border-radius:14px;margin:9px 0}.say,.line{display:flex;align-items:baseline;gap:14px;background:#eff7fa}.say small{font:600 16px system-ui;color:#147278}.line b{font-weight:normal;color:#11716e;flex:none}.line:nth-child(even):not(.good){background:#fff6e4}.line:nth-child(even) b{color:#98512b}.line.good{background:#dff7ec}.mark,.toggle{margin:12px auto}.toggle{display:block;color:#126e73;padding:7px 14px}.options,.dots{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:15px auto}.options button{flex:1 1 125px}.dots button{width:36px;padding:6px;border-radius:10px}.stack button{width:100%;display:block;font-size:25px}.blank{padding:0 6px;border-radius:8px;line-height:1.15;font-size:25px}.blank.selected{outline:2px solid #eaac39}u{text-decoration-color:#c56839;text-underline-offset:6px}.dialogue{margin:12px auto}.line span{min-width:0}
 @media(max-width:620px){.line,.say,.stack button,.options button,.blank{font-size:22px;padding:7px;gap:6px}.blank{padding:0 3px}.deck{gap:5px;flex-wrap:wrap}.deck>*{flex-basis:40%}.deck>*:last-child:nth-child(3){max-width:50%}#steps button{font-size:13px;padding:6px 8px}nav button{font-size:12px}.dots{gap:6px}}
-</style></html>
+.scene{max-width:740px}.scene>div{flex-basis:100%}.deck:not(.scene)>div{position:relative}.deck .number{position:absolute;top:5px;left:6px;border-radius:20px;background:#173f60;color:white;font:600 16px/28px system-ui;width:28px}</style></html>
