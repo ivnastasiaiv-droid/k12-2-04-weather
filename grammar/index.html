@@ -55,131 +55,128 @@ textarea{width:100%;height:106px;resize:vertical;cursor:text;font-size:24px;back
 #report p{font-size:16px;margin:6px 0}
 @media(max-width:720px){main{margin:8px auto}header{padding:12px 4%}header:before{background:linear-gradient(90deg,#173b59 49%,transparent 96%)}header svg{right:-48px;height:125%;top:-12%}nav{grid-template-columns:1fr .7fr .7fr;gap:5px;margin:8px 0}nav button{font-size:21px;padding:5px 1px}nav button:nth-child(4){grid-column:span 2}article{padding:12px 3%}.flex{gap:6px}#steps{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}#steps button,#result{font-size:16px;padding:5px 1px}#result{margin-left:auto;padding:3px 12px}.gallery{gap:5px;flex-wrap:wrap}figure{border-radius:10px}.caption{position:static;display:block;padding:2px;font-size:15px;border-radius:0}.rule{font-size:20px}.answers button,.tiles button{font-size:21px;padding:7px;min-width:72px}.answers,.tiles{gap:6px}.question,.example{font-size:23px;padding:9px}.gallery:has(figure:only-child){max-width:230px}footer button{font-size:18px;padding:7px 10px}#report section{font-size:17px}#report .percent{font-size:26px}#report b{font-size:15px}}
 @media(min-width:721px){main{margin:10px auto}main>header{padding:12px 4%}nav{margin:9px 0}article{padding:12px 4%}#msg:empty{min-height:0}figure{max-width:min(330px,37vh)}#dots{margin:10px 0}h2{margin:6px auto}.gallery{margin:8px auto}.example{padding:7px;margin:9px auto}footer{padding-top:8px}}
-</style>
+header svg{height:100%;top:0;right:0}header{background:linear-gradient(90deg,#173b59 58%,#dbeaff 90%)}header:before{background:linear-gradient(90deg,#173b59 55%,transparent 86%)}@media(max-width:720px){header svg{right:-12px}header:before{background:linear-gradient(90deg,#173b59 50%,transparent 80%)}}</style>
 <main><header><small>K12 · Часть 2 · Урок 4</small><h1>Грамматика</h1><div id="progress"></div></header>
-<nav></nav><article><div class="flex"><div id="steps"></div><button id="result">学习报告</button></div><div id="dots"></div><div id="task"></div><div id="msg" role="status"></div><footer><button id="prev">← 上一页</button><button id="next" class="primary">下一页 →</button></footer></article></main><dialog id="report" aria-label="学习报告"></dialog>
+<nav></nav><article><div class="flex"><div id="steps"></div><button id="result">成绩</button></div><div id="dots"></div><div id="task"></div><div id="msg" role="status"></div><footer><button id="prev">← 上一页</button><button id="next" class="primary">下一页 →</button></footer></article></main><dialog id="report" aria-label="成绩"></dialog>
 <script>
 const $=s=>document.querySelector(s),shuffle=a=>{a=[...a];for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-let uid=0
-function art(kind){
-const id='sky'+uid++,snow=['snow','man','camera','frost'].includes(kind),night=['night','moon','stars'].includes(kind),storm=kind=='storm',rain=storm||kind=='rain',gray=rain||['snow','cloud'].includes(kind),wind=kind=='wind'
-let [top,low]=night?['#172354','#836fb6']:storm?['#37486e','#9fabc3']:gray?['#739abc','#dee9ed']:['#48b3e4','#fff4d8']
-const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',path=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>',group=(x,y,s,body)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+body+'</g>'
-const cloud=(x,y,s,c)=>group(x,y,s,path('M0 0a18 18 0 0 1 4-36a29 29 0 0 1 55-4a22 22 0 0 1 27 16a13 13 0 0 1 0 26Z',c))
-const pine=(x,y,s)=>group(x,y,s,'<path stroke="#745149" stroke-width="6" d="M0 0V-44"/>'+repeat(3,i=>group(0,-12-i*19,1-i*.16,path('M-25 0Q-10-16 0-45Q10-16 25 0Q0 8-25 0',night?'#192f52':'#18675f')+path('M-22-4Q-9-19 0-45Q8-21 22-4L6-10L0-4L-8-10Z',snow?'#fff':night?'#265071':'#39937a'))))
-let sky=night?(kind!='stars'?circle(210,47,26,'#fff2a3')+circle(222,39,23,'url(#'+id+')'):'')+(kind!='moon'?repeat(32,i=>group(8+i*107%289,7+i*47%93,.4+i%4*.19,path('M0-6L1-1L5 0L1 1L0 6L-1 1L-5 0L-1-1Z','#fff2c4'))):''):gray?'':circle(219,50,43,'#fff7b644')+circle(219,50,32,'#fff7b688')+circle(219,50,24,'#ffdb68')
-if(kind=='bow')sky+=repeat(6,i=>'<circle cx="142" cy="158" r="'+(128-i*7)+'" stroke="'+['#ff6e64','#ffa84e','#ffe476','#76ca82','#519ce6','#976bc5'][i]+'" stroke-width="7.5" fill="none"/>')
-if(gray)sky+=repeat(5,i=>cloud(i*73-16,38+i%2*22,1.35,storm?['#465477','#596687'][i%2]:rain?'#7893ae':i%2?'#e1eaf2':'#c6d9e8'))
-else if(!night)sky+=cloud(29,55,.63,'#ffffffdd')+cloud(244,87,.52,'#ffffffcc')
-if(storm)sky+=path('M140 47L105 101H131L107 149L173 80H144L169 47Z','#ffeb83')
-if(wind)sky+='<path d="M15 81H170a14 14 0 1 0-14-14M65 93H229a11 11 0 1 0-11-11M30 105H145a10 10 0 1 1-10 10" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>'
-let house=group(186,111,.87,path('M0 28L31 1H85L105 28V67H0Z','#f3be84')+path('M0 28L31 1L60 28V67H0Z','#ffe4aa')+path('M72 10V-8H84V20Z','#975047')+path('M-8 29L30-5H85L115 29H56L30 6L-1 34Z',snow?'white':'#cf5544')+path('M18 67V37H40V67Z','#864635')+'<rect x="73" y="36" width="18" height="19" fill="#ffdf68" stroke="#925442" stroke-width="4"/><path d="M82 36V55M73 46H91" stroke="#925442" stroke-width="2"/>'+circle(30,22,6,'#ac6543'))
-let ground=path('M0 145L63 81L104 123L168 77L243 139L300 105V220H0Z',night?'#494977':'#80b1c7')+path('M35 110L63 81L85 104L64 96L55 105L51 99ZM138 99L168 77L196 100L169 90L161 96L155 92Z','#ffffffa8')+path('M0 119Q108 168 300 119V220H0Z',snow?'#cee8f6':night?'#33436b':'#6db6a3')+pine(167,164,.61)+house+pine(281,176,1.02)+path('M0 172Q80 136 300 175V220H0Z',snow?'#eefbff':night?'#39487a':'#a2cf76')+path('M211 168Q123 183 197 220H275Q154 183 211 168',snow?'#d4eaf6':night?'#6c6990':'#eed395')+pine(22,183,1.14)+pine(56,188,.78)+path('M0 187Q82 169 183 220H0Z',snow?'white':night?'#24385d':'#65ae75')
-if(kind=='man')ground+=group(122,151,1,'<path d="M-19 6L-46-17M21 5L49-22" stroke="#804432" stroke-width="5"/>'+circle(0,13,35,'#c7e4f6')+circle(-4,10,32,'white')+circle(0,-34,25,'white')+circle(-10,-36,3,'#222846')+circle(7,-36,3,'#222846')+path('M0-32L-27-25L0-25Z','#ff8628')+path('M-24-19Q0-8 23-19L25-7L17-4L28 21L15 25L5-3L-24-7Z','#e84242')+path('M-27-48Q-27-78 0-77Q25-77 27-48Z','#dc4149')+circle(0,-79,7,'white')+circle(0,8,4,'#293654')+circle(0,25,4,'#293654'))
-if(kind=='camera')ground+=group(60,86,1,'<path d="M20 20Q69-71 125 20" fill="none" stroke="#9e442f" stroke-width="8"/><rect x="12" y="6" width="24" height="12" rx="4" fill="#dc5844"/>'+path('M42 20L52 0H93L106 20Z','#283a52')+'<rect y="15" width="150" height="89" rx="14" fill="#20354c"/><rect y="15" width="150" height="29" rx="9" fill="#608296"/><rect x="114" y="23" width="24" height="12" rx="3" fill="#fff1bc"/>'+circle(73,60,44,'#12263a')+circle(73,60,37,'#b3d5da')+circle(73,60,32,'#256082')+circle(73,60,23,'#182c55')+circle(62,48,9,'#95e4ff')+circle(82,68,4,'white'))
-let fx=rain?repeat(62,i=>'<path d="M'+i*79%310+' '+(50+i*61%158)+'l-6 13" stroke="#daefff" stroke-width="2.4" stroke-linecap="round"/>'):kind=='snow'?repeat(65,i=>circle(i*67%300,i*53%182,1.6+i%3,'white')):wind?repeat(9,i=>group(31+i*97%255,60+i*43%98,.8,path('M0 0Q0-15 23-11Q17 4 0 0',i%2?'#f89932':'#dc6531'))):''
-return '<svg viewBox="0 0 300 220" aria-hidden="true"><defs><linearGradient id="'+id+'" x2="0" y2="100%"><stop stop-color="'+top+'"/><stop offset="1" stop-color="'+low+'"/></linearGradient></defs><rect width="300" height="220" fill="url(#'+id+')"/>'+sky+ground+fx+'</svg>'}
+function weather(k){
+const bg={sun:'#fff1c8',rain:'#deefff',cloud:'#e6edf5',wind:'#d8f6f1',snow:'#dbeaff',windyRain:'#d8f0fc',camera:'#ffeadc'}
+if(!bg[k])throw Error(k)
+const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const group=(spec,body)=>'<g transform="'+spec+'">'+body+'</g>'
+const strokes=(d,c,w)=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" fill="none"/>'
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const cloud='<path d="M75 132a34 34 0 0 1 4-68a48 48 0 0 1 90-12a38 38 0 0 1 52 24a28 28 0 1 1 2 56Z" fill="#7394b6"/><path d="M75 120a28 28 0 0 1 8-55a46 46 0 0 1 86-15a36 36 0 0 1 49 25a23 23 0 0 1 5 45Z" fill="#a5bdd6"/>'
+const wind=strokes('M45 88H167a25 25 0 1 0-25-25M74 116H226a19 19 0 1 0-19-19M43 144H163a23 23 0 1 1-23 23','#137c83',12)
+const drops=repeat(5,i=>strokes('M'+(80+37*i)+' '+(148+13*(i%2))+'l-13 30','#1f7bc6',10))
+const flakes=repeat(3,i=>group('translate('+(88+62*i)+' '+(161+i%2*17)+')',repeat(6,j=>group('rotate('+60*j+')',strokes('M0 0V-22M-7-15L0-10L7-15','#3166ad',4)))))
+let drawing={
+sun:repeat(12,i=>group('rotate('+i*30+' 150 110)',strokes('M150 17V37','#f49a17',11)))+circle(150,110,59,'#ffb21f')+circle(146,105,52,'#ffd44a'),
+cloud:group('translate(0 26)',cloud),
+rain:cloud+drops,snow:cloud+flakes,wind,
+windyRain:group('translate(4 18) scale(.67)',cloud+drops)+group('translate(124 62) scale(.66)',wind),
+camera:'<rect x="51" y="46" width="38" height="22" rx="6" fill="#e86b4a"/><path d="M98 68L115 35H182L201 68" fill="#294965"/><rect x="30" y="59" width="240" height="133" rx="20" fill="#234260"/><rect x="30" y="59" width="240" height="48" rx="18" fill="#6285a2"/><rect x="213" y="73" width="39" height="19" rx="5" fill="#ffefb0"/>'+circle(146,125,62,'#142d46')+circle(146,125,52,'#b1e6e5')+circle(146,125,44,'#25749a')+circle(146,125,32,'#223b64')+circle(130,108,11,'#ccf6ff')+circle(160,139,5,'#fff')
+}
+return '<svg viewBox="0 0 300 220" aria-hidden="true"><rect width="300" height="220" fill="'+bg[k]+'"/>'+drawing[k]+'</svg>'
+}
 function draw(k){
 const rect=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>',oval=(x,y,a,b,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+c+'"/>',path=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>',g=(x,y,s,b)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+b+'</g>',rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),svg=b=>'<svg viewBox="0 0 300 220" aria-hidden="true">'+b+'</svg>'
 const dark='#243952',white='#fffdf3',wood='#98503b',leaf='#278868'
 const plant=g(254,165,.85,oval(0,23,36,6,'#a25a3940')+path('M0 5Q-55-8-44-35Q-14-36 0 5M0 5Q-18-57 7-75Q35-37 0 5',leaf)+path('M0 5Q12-55 45-49Q51-15 0 5','#5ba854')+path('M-25-3H25L18 23H-18Z','#e37349')+rect(-28,-7,56,10,'#ffb263',4))
 let room=rect(0,0,300,220,'#ffebc8')+rep(12,i=>rect(25*i,0,8,172,'#ffe4b9'))+rect(0,171,300,49,'#dd9b62')+rect(0,162,300,11,white)+oval(138,196,114,19,'#f9d793')+oval(138,196,94,13,'#dc7954')+plant
 if(['open','shut'].includes(k))return svg(room+rect(80,19,119,157,wood,5)+rect(88,27,103,145,'#91d5ec')+oval(152,64,17,17,'#ffe179')+path('M88 128Q149 78 191 106V172H88Z','#7dc88e')+path('M88 120Q147 109 191 150V172H88Z','#388f77')+(k=='open'?path('M88 27L22 11V191L88 172Z','#117575')+path('M77 40L30 31V166L77 158Z','#25988b')+oval(38,105,6,6,'#ffcd66'):rect(88,27,103,145,'#107576')+rect(97,36,85,125,'#27968d',3)+rect(106,45,67,48,'#55b6a8',3)+oval(174,107,6,6,'#ffcf68')))
-if(['on','off'].includes(k))return svg(room+rect(22,136,188,42,wood,6)+rect(16,132,200,9,'#f49454',4)+rep(2,i=>rect(31+i*88,146,80,23,'#f2a765',5)+oval(71+i*88,157,4,4,wood))+rect(93,110,49,22,dark)+rect(23,27,188,98,dark,9)+rect(30,34,174,84,'#39506a',5)+(k=='on'?'<svg x="30" y="34" width="174" height="84" viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice">'+art('bow')+'</svg>':path('M38 115L106 34H142L75 115Z','#455c76')))
-if(['panda','never'].includes(k)){
-let panda=oval(150,185,69,13,'#468c6d')+oval(150,148,60,44,dark)+oval(150,150,44,41,white)+rep(2,i=>oval(99+102*i,54,23,23,dark)+oval(109+82*i,179,24,17,dark))+oval(150,95,68,56,white)+rep(2,i=>oval(122+i*56,94,17,21,dark)+oval(128+i*44,90,4,5,white)+oval(103+i*94,115,9,5,'#ffbda8'))+oval(150,111,10,7,dark)+'<path d="M140 121Q150 132 160 121" stroke="#243952" fill="none" stroke-width="3"/>'
-return svg(rect(0,0,300,220,'#bde6d9')+oval(150,221,240,102,'#85bf83')+rep(6,i=>g([8,45,67,235,264,292][i],0,1,rect(0,0,11,165,leaf)+rep(3,j=>path('M0 '+(37+45*j)+'q-40-4-39-29q22-4 39 29q27-36 45-22q-9 22-45 22','#4ba26c'))))+panda+oval(263,176,26,26,k=='never'?'#d44c44':leaf)+'<path d="'+(k=='never'?'M252 165l22 22m0-22l-22 22':'M249 176l10 10 18-21')+'" fill="none" stroke="white" stroke-width="6" stroke-linecap="round"/>')}
+if(['on','off'].includes(k))return svg(room+rect(22,136,188,42,wood,6)+rect(16,132,200,9,'#f49454',4)+rep(2,i=>rect(31+i*88,146,80,23,'#f2a765',5)+oval(71+i*88,157,4,4,wood))+rect(93,110,49,22,dark)+rect(23,27,188,98,dark,9)+rect(30,34,174,84,'#39506a',5)+(k=='on'?'<svg x="30" y="34" width="174" height="84" viewBox="0 0 300 220" preserveAspectRatio="xMidYMid meet">'+weather('snow')+'</svg>':path('M38 115L106 34H142L75 115Z','#455c76')))
 if(k.startsWith('girl')){
 let h=Number(k.slice(4)),face=oval(0,-54,36,37,'#443440')+oval(-32,-26,13,28,'#443440')+oval(32,-26,13,28,'#443440')+oval(0,-49,30,30,'#ffd3a8')+path('M-31-54Q-30-90 0-88Q32-88 33-50Q11-55 5-72Q-6-53-31-54','#443440')+rep(2,i=>oval(-12+i*24,-47,3,4,dark)+oval(-20+i*40,-39,6,3,'#f69987'))+path('M-7-37H7Q0-25-7-37','#a0404a')
 return svg(room+rect(63,15,12,165,wood)+rep(16,i=>rect(63,18+i*10,i%5?7:13,2,white))+g(138,190,1+h*.22,rep(2,i=>rect(-18+i*22,-29,13,25,dark,4)+rect(-22+i*23,-8,20,9,'#d95149',4))+g(0,-28,1,path('M-24-25L-33 5H33L24-25Q0-43-24-25','#e75f56')+path('M-12-29L0-16L12-29Z',white)+face)))}
 if(k.startsWith('book'))return svg(room+rect(0,155,220,15,wood)+rep(+k.slice(4),i=>g(32+8*(i%2),133-i*22,1,rect(0,0,150,22,['#0d8180','#f6a22d','#da5542','#3f71af','#7965ac'][i],5)+rect(15,4,135,13,white,2)+rect(20,9,112,2,'#dfd0b6'))))
-if(k=='food')return svg(rect(0,0,300,220,'#86c6bc')+rep(8,i=>rect(i*43,0,2,220,'#abd9c6'))+oval(136,122,117,77,'#328785')+oval(133,114,116,76,white)+oval(133,114,103,64,'#bee4ed')+rep(6,i=>g(41+i%3*60,95+Math.floor(i/3)*44,1,oval(28,6,28,8,'#92c4c6')+path('M0 0Q5-27 28-29Q50-27 56 0Q28 19 0 0','#fff3d4')+rep(4,j=>path('M'+(12+j*10)+' -20l8 14l-2-15Z','#e7c89a'))))+oval(228,47,37,29,white)+oval(228,47,30,21,wood)+path('M218 210L277 75L283 78L224 210M230 210L290 78L296 81L236 210',wood))
-return art(k)}
-$('header').insertAdjacentHTML('beforeend',art('bow'))
-const topics=['越来越','着','过','不但……而且……','综合练习'],steps=['看一看','练一练','试一试','说一说'],colors=[['#08736f','#e6f6f1'],['#355fa0','#eaf1ff'],['#84486e','#f9edf5'],['#a14b1e','#fff2dd'],['#265075','#eaf5fa']]
+return weather(k)}
+$('header').insertAdjacentHTML('beforeend',weather('snow'))
+const topics=['越来越','着','过','不但……而且……','一起练'],steps=['看一看','练一练','试一试','说一说'],colors=[['#08736f','#e6f6f1'],['#355fa0','#eaf1ff'],['#84486e','#f9edf5'],['#a14b1e','#fff2dd'],['#265075','#eaf5fa']]
 const lessons=topics.map(()=>[]);let t=0
 function demo(title,pics,line,rule){lessons[t].push({step:0,title,pics,line,rule})}
-function quiz(q,a,b,c,pics=''){lessons[t].push({step:1,title:q.includes('＿')?'选词填空。':'选出正确的句子。',q,pics,opts:[a,b,c]})}
-function sort(words,pics=''){lessons[t].push({step:1,title:'按顺序点选词语，组成一句话。',pics,words:words.split(' ')})}
+function quiz(q,a,b,c,pics=''){lessons[t].push({step:1,title:q.includes('＿')?'选一选。':q.includes('哪句话对')?'读一读。':'选一选。',q,pics,opts:[a,b,c]})}
+function sort(words,pics=''){lessons[t].push({step:1,title:'连一连，说一句话。',pics,words:words.split(' ')})}
 function say(step,title,q,pics=''){lessons[t].push({step,title,q,pics})}
 const cold='sun:前天:+10°C cloud:昨天:+2°C snow:今天:−8°C',books='book1:星期一 book3:星期三 book5:星期五',girl='girl0:八岁 girl1:十岁 girl2:十二岁',doors='open shut',tv='on off'
-demo('看一看，天气有什么变化？',cold,'天气@越来越@冷了。','越来越 ＋ 形容词 ＋ 了')
-demo('她有什么变化？',girl,'妹妹长得@越来越@高了。','动词 ＋ 得 ＋ 越来越 ＋ 形容词')
-demo('桌上的书有什么变化？',books,'桌上的书@越来越@多了。','一本 → 三本 → 五本')
-demo('看看小雨怎么说。','sun:去年:我喜欢冬天。 man:今年:我很喜欢冬天。','我@越来越@喜欢冬天了。','越来越 ＋ 喜欢 ／ 想 ／ 了解')
+demo('天气怎么样？',cold,'天气@越来越@冷了。','冷 → 很冷 → 非常冷')
+demo('妹妹长得怎么样？',girl,'妹妹长得@越来越@高了。','长得 ＋ 越来越 ＋ 高')
+demo('桌上的书多吗？',books,'桌上的书@越来越@多了。','一本 → 三本 → 五本')
+demo('你喜欢冬天吗？','snow:以前:我喜欢冬天。 snow:现在:我很喜欢冬天。','我@越来越@喜欢冬天了。','越来越 ＋ 喜欢')
 quiz('天气越来越＿＿了。','冷','热','高',cold)
-quiz('看图，哪句话对？','妹妹越来越高了。','妹妹越来越矮了。','妹妹越来越小了。',girl)
-quiz('他每天都练习说汉语，现在汉语说＿＿越来越好了。','得','的','地')
+quiz('妹妹怎么样了？','妹妹越来越高了。','妹妹越来越小了。','妹妹越来越冷了。',girl)
+quiz('大叔的汉语说＿＿越来越好了。','得','的','地')
 quiz('哪句话对？','风越来越大了。','风越来越很大了。','风越来大越了。')
 quiz('桌上的书＿＿。','越来越多了','越来越少了','越来越冷了',books)
 sort('我 越来越 喜欢 冬天 了。')
-say(2,'看图，把句子说完整。','这三天，天气越来越……','snow:星期一:−6°C cloud:星期二:+3°C sun:星期三:+15°C')
-say(2,'用“越来越”把三句话变成一句话。','上个月我会写五十个汉字。上个星期我会写八十个。现在我会写一百个了。')
-say(2,'用“得”和“越来越”回答。','小明每天跑步。他现在跑得怎么样？','sun:上个月:100米／20秒 sun:这个月:100米／16秒')
-say(3,'说说最近的变化。','你和你的朋友有什么变化？请用“越来越”说三句话。')
-say(3,'你是天气预报员。','看看这三天的天气，说一段天气预报。','sun:周五:25°C rain:周六:16°C wind:周日:9°C')
+say(2,'看图，说一说。','这三天，天气越来越……','snow:星期一:−6°C cloud:星期二:+3°C sun:星期三:+15°C')
+say(2,'用“越来越”说一句话。','星期一，桌上有一本书。星期三有三本。星期五有五本。',books)
+say(2,'用“得”和“越来越”说一说。','妹妹长得……',girl)
+say(3,'用“越来越”说两句话。','你越来越喜欢什么？为什么？')
+say(3,'说说这三天的天气。','天气怎么样？气温呢？','sun:星期五:25°C rain:星期六:16°C wind:星期日:9°C')
 t++
-demo('门现在开着吗？','open::门开@着@。 shut::门@没@开@着@。','门开@着@吗？　门开@着@呢。','动词 ＋ 着　｜　没（有）＋ 动词 ＋ 着')
+demo('门开着吗？','open::门开@着@。 shut::门@没@开@着@。','门开@着@吗？　门开@着@呢。','开着 ↔ 没开着')
 demo('电视开着吗？','on::电视开@着@。 off::电视关@着@。','电视@没@开@着@，电视关@着@呢。','电视开着吗？　没有，电视没开着。')
-demo('看看窗外，外面下着什么？','rain::外面下@着@雨。 snow::外面下@着@雪。','外面下@着@雪呢！','外面下雪了吗？　下了，还下着呢。')
-demo('桌上有什么？','book1::桌上放@着@一本书。 book3::桌上放@着@三本书。','桌上放@着@几本书？','地方 ＋ 动词 ＋ 着 ＋ 东西')
+demo('外面下着什么？','rain::外面下@着@雨。 snow::外面下@着@雪。','外面下@着@雪呢！','下着雨　／　下着雪')
+demo('桌上有什么？','book1::桌上放@着@一本书。 book3::桌上放@着@三本书。','桌上放@着@几本书？','桌上 ＋ 放着 ＋ 三本书')
 quiz('门开＿＿呢。','着','过','得','open')
-quiz('看图，哪句话对？','电视没开着。','电视开着呢。','电视没开过着。','off')
+quiz('电视开着吗？','电视没开着。','电视开着呢。','电视没关着。','off')
 quiz('桌上放＿＿五本书。','着','得','在','book5')
-quiz('哪句话对？','门没开着。','门不着开。','门没着开。','shut')
+quiz('门开着吗？','门没开着。','门开着。','门没关着。','shut')
 quiz('外面下着什么？','外面下着雪。','外面下着雨。','外面没下雪。','snow')
 sort('电视 没 开 着。','off')
-say(2,'看第二张图，用“没……着”改写。','门开着。',doors)
-say(2,'看图，用“着”提问，分别回答。','甲：电视……？　乙：……',tv)
-say(2,'看图，把句子说完整。','桌子上……','book3')
-say(2,'看图，找出错误，再说一遍。','电视不开着，门也不开着。','off shut')
-say(3,'看看你的房间。','门、窗户和灯现在怎么样？用“着”说三句话。')
-say(3,'一个人看图说，另一个人闭上眼睛听，再画一画。','房间里有什么？什么开着？什么关着？','on shut book3')
+say(2,'看第二张图，用“没……着”回答。','门开着吗？',doors)
+say(2,'看图，一问一答。','甲：电视……？　乙：……',tv)
+say(2,'看图，说一说。','桌子上……','book3')
+say(2,'看图，用“没……着”说两句话。','电视开着吗？门呢？','off shut')
+say(3,'看看你家。','什么开着？什么关着？用“着”说两句话。')
+say(3,'和朋友一问一答。','看看现在的天气。外面下着雨吗？下着雪吗？')
 t++
-demo('小雨和小明都见过熊猫吗？','panda:小雨:我见@过@熊猫。 never:小明:我@没@见@过@熊猫。','你见@过@熊猫吗？','动词 ＋ 过　｜　没（有）＋ 动词 ＋ 过')
-demo('你吃过饺子吗？','food:小雨:我吃@过@。 food:小明:我@从来没@吃@过@。','你吃@过@饺子@没有@？','吃过。　／　没吃过。')
-demo('以前去过吗？昨天去了吗？','panda:去年:我去动物园了。 rain:昨天:我没去动物园。','我去@过@动物园，可是昨天@没去@。','以前的经历：没去过。　昨天的事：没去。')
-demo('在以前住的地方下过雪吗？','sun:以前:一次也没有。 snow:今天:第一次！','我以前@从来没@见@过@雪。','从来 ＋ 没（有）＋ 动词 ＋ 过')
-quiz('这是我第一次来北京。我以前＿＿来过北京。','没','不','别')
+demo('你见过雪吗？','snow:姐姐:我见@过@雪。 sun:弟弟:我@没@见@过@雪。','你见@过@雪吗？','见过 ↔ 没见过')
+demo('你去过东北吗？','snow:姐姐:去过两次。 sun:弟弟:一次也没去过。','你去@过@东北@没有@？','去过。　／　没去过。')
+demo('以前去过吗？昨天去了吗？','sun:上周:我去动物园了。 rain:昨天:我没去动物园。','我去@过@动物园，可是昨天@没去@。','以前去过吗？　昨天去了吗？')
+demo('你以前见过雪吗？','sun:以前:没见过。 snow:今天:第一次！','我以前@从来没@见@过@雪。','从来 ＋ 没 ＋ 见过 ＋ 雪')
+quiz('这是我第一次来东北。我以前＿＿来过东北。','没','不','别')
 quiz('你以前去＿＿东北吗？','过','着','得')
-quiz('小雨去年去动物园看了熊猫。她怎么说？','我见过熊猫。','我没见过熊猫。','我从来没去过动物园。','panda')
-quiz('哪句话对？','我从来没吃过饺子。','我从来不吃过饺子。','我没过吃饺子。')
+quiz('姐姐上周去动物园了。她怎么说？','我去过动物园。','我没去过动物园。','我从来没去过动物园。')
+quiz('哪句话对？','我从来没见过雪。','我从来不见过雪。','我没过见雪。')
 quiz('你去过中国没有？','去过两次。','去着两次。','没有去着。')
 sort('我 从来 没 见 过 雪。')
-say(2,'用“没……过”改成否定句。','小明吃过饺子。','food')
-say(2,'找出错误，再说一遍。','我从来不去过东北，也不见过雪。')
-say(2,'用两种方法提问。','你去过东北。')
-say(2,'根据小明的话，替他回答。','小明：今天是我第一次看见熊猫！<br>朋友：你以前见过熊猫吗？<br>小明：……','panda')
-say(3,'采访一位朋友。','问三个关于过去的经历的问题，再介绍一下这位朋友。','food panda snow')
-say(3,'说说你自己的经历。','你做过什么有意思的事？什么事你没做过，但是很想试一试？')
+say(2,'用“没……过”回答。','你去过动物园吗？')
+say(2,'用“过”问两次。','你……吗？　你……没有？')
+say(2,'看图，回答问题。','今天是你第一次看见雪。你以前见过雪吗？','snow')
+say(2,'用“从来没……过”说一说。','我今天第一次来东北。以前我……')
+say(3,'问问你的朋友。','你去过什么地方？你想去哪儿？为什么？')
+say(3,'说说你自己。','你做过什么？什么事你没做过，可是很想做？')
 t++
-demo('今天的天气怎么样？','frost:早上:今天很冷。 snow:下午:今天还下雪了。','今天@不但@很冷，@而且@还下雪了。','今天 ＋ 不但……＋ 而且……')
-demo('小雨喜欢什么？','food::小雨喜欢吃饺子。 panda::小雨喜欢看熊猫。','小雨@不但@喜欢吃饺子，@而且@还喜欢看熊猫。','一个人：小雨 ＋ 不但……，而且……')
-demo('谁见过熊猫？','panda:小雨:我见过熊猫。 panda:小明:我也见过熊猫。','@不但@小雨见过熊猫，@而且@小明也见过熊猫。','两个人：不但 ＋ 小雨……，而且 ＋ 小明也……')
+demo('今天的天气怎么样？','cloud:上午:今天很冷。 snow:下午:今天还下雪了。','今天@不但@很冷，@而且@还下雪了。','今天 ＋ 不但……＋ 而且……')
+demo('姐姐喜欢什么？','sun::姐姐喜欢晴天。 snow::姐姐喜欢下雪天。','姐姐@不但@喜欢晴天，@而且@还喜欢下雪天。','一个人：姐姐 ＋ 不但……，而且……')
+demo('谁见过雪？','snow:姐姐:我见过雪。 snow:弟弟:我也见过雪。','@不但@姐姐见过雪，@而且@弟弟也见过雪。','两个人：不但 ＋ 姐姐……，而且 ＋ 弟弟也……')
 demo('他们去过东北吗？','sun:姐姐:我没去过。 sun:弟弟:我也没去过。','@不但@姐姐没去过东北，@而且@弟弟也没去过。','不但……，而且……也没……过。')
-quiz('今天不但下雨，＿＿还打雷。','而且','所以','但是','storm')
-quiz('妹妹＿＿会唱歌，而且还会跳舞。','不但','因为','虽然')
-quiz('小明喜欢冬天，小雨也喜欢冬天。','不但小明喜欢冬天，而且小雨也喜欢冬天。','不但小明喜欢冬天，所以小雨也喜欢冬天。','小明不喜欢冬天，小雨也不喜欢。')
+quiz('今天不但刮风，＿＿还下雨。','而且','因为','还是','windyRain')
+quiz('妹妹＿＿喜欢冬天，而且还喜欢看雪。','不但','因为','从来')
+quiz('姐姐喜欢冬天，弟弟也喜欢冬天。','不但姐姐喜欢冬天，而且弟弟也喜欢冬天。','姐姐喜欢冬天，可是弟弟不喜欢。','姐姐和弟弟都不喜欢冬天。')
 quiz('天气不但越来越冷，＿＿风也越来越大了。','而且','因为','还是')
-quiz('我去过北京，也去过上海。','我不但去过北京，而且还去过上海。','我不但没去过北京，而且也没去过上海。','我只去过北京。')
+quiz('我去过东北，也去过北京。','我不但去过东北，而且还去过北京。','我不但没去过东北，而且也没去过北京。','我只去过北京。')
 sort('她 不但 会说汉语， 而且 还 会写汉字。')
-say(2,'用“不但……而且……”把两句话合成一句话。','今天很冷。今天还刮大风。','wind::−5°C')
-say(2,'用“不但……而且……”把两句话合成一句话。','我看过雪。妈妈也看过雪。','snow')
-say(2,'把句子说完整。','这台相机不但很好看，而且……','camera')
-say(3,'介绍一个好朋友。','说说朋友的爱好和本领。用两次“不但……而且……”。')
-say(3,'试着说服朋友一起去玩。','周末去哪儿？为什么？说出两个理由。','panda man')
+say(2,'用“不但……而且……”说一句话。','今天很冷。今天还刮大风。','wind::−5°C')
+say(2,'用“不但……而且……”说一句话。','我见过雪。妈妈也见过雪。','snow')
+say(2,'说一说。','这台相机不但很好看，而且……','camera')
+say(3,'说说你的好朋友。','你的朋友喜欢什么？会做什么？用“不但……而且……”说两句话。')
+say(3,'和朋友说说这个周末。','周末想去哪儿？为什么？用“不但……而且……”。')
 t++
 quiz('这几天的气温＿＿低了。','越来越','不但','从来',cold)
-quiz('小明今天第一次看见雪。他以前＿＿。','没见过雪','不见过雪','没过见雪')
-quiz('房间里没有人，可是电视还开＿＿呢。','着','过','得','on')
-quiz('今天不但下雨，＿＿还刮风。','而且','所以','因为')
-quiz('现在门关着。哪句话也对？','门没开着。','门没关着。','门还开着呢。','shut')
-quiz('你以前看＿＿彩虹吗？','过','着','得','bow')
+quiz('弟弟今天第一次看见雪。他以前＿＿。','没见过雪','见过两次雪','经常看见雪')
+quiz('电视还开＿＿呢。','着','过','得','on')
+quiz('今天不但下雨，＿＿还刮风。','而且','因为','还是','windyRain')
+quiz('现在门关着。','门没开着。','门没关着。','门还开着呢。','shut')
+quiz('你以前见＿＿雪吗？','过','着','得','snow')
 sort('外面 下着 雪， 天气 越来越 冷 了。')
-sort('不但 小雨去过东北， 而且 小明 也 去过东北。')
-say(2,'看图，补充对话。用“过”和“着”。','甲：你以前……？　乙：没有，今天是第一次。<br>甲：快看，外面……！　乙：我去拿相机！','snow camera')
-say(2,'用“越来越”和“不但……而且……”说说天气。','上午，天气……。下午，……。','cloud:上午:8°C storm:下午:3°C')
-say(3,'看图编一个小故事。','小雨第一次去东北。后来发生了什么事？请用今天学的四个句式。','sun snow camera man')
+sort('不但 姐姐去过东北， 而且 弟弟 也 去过东北。')
+say(2,'看图，用“过”和“着”说一说。','甲：你以前……？　乙：没有，今天是第一次。<br>甲：快看，外面……！　乙：我去准备相机！','snow camera')
+say(2,'用“越来越”和“不但……而且……”说说天气。','上午，天气……。下午，……。','cloud:上午:8°C windyRain:下午:3°C')
+say(3,'看图，说一说。','你第一次去东北。天气怎么样？你看到了什么？你想做什么？','sun snow camera')
 const btn=(label,fn,cls='',disabled=false)=>{let b=document.createElement('button');b.innerHTML=label;b.onclick=fn;b.className=cls;b.disabled=disabled;return b}
 const mark=s=>s.replace(/@([^@]+)@/g,'<mark>$1</mark>'),flat=lessons.flat(),auto=x=>x.step==1,graded=flat.filter(auto),spoken=flat.filter(x=>x.step>=2),done=a=>a.filter(x=>x.ok).length
 let index=0,started=Date.now(),finish
@@ -190,12 +187,12 @@ function render(){
 let x=flat[index],s=lessons.findIndex(a=>a.includes(x)),part=lessons[s].filter(y=>y.step===x.step)
 if(done(flat)==flat.length)finish??=Date.now();else finish=null
 document.body.style.setProperty('--a',colors[s][0]);document.body.style.setProperty('--soft',colors[s][1])
-$('#progress').textContent='学习进度　'+done(flat)+' / '+flat.length
+$('#progress').textContent='已完成　'+done(flat)+' / '+flat.length
 $('nav').replaceChildren(...topics.map((label,i)=>{let b=btn(label+(done(lessons[i])===lessons[i].length?' ✓':''),()=>go(currentPart(lessons[i])),i===s?'active':'');b.style.setProperty('--tone',colors[i][0]);return b}))
 $('#steps').replaceChildren(...steps.map((l,i)=>{let list=lessons[s].filter(y=>y.step==i);if(list.length)return btn(l+(done(list)==list.length?' ✓':''),()=>go(currentPart(list)),i===x.step?'active':'')}).filter(Boolean))
 $('#dots').replaceChildren(...part.map((y,i)=>btn(i+1,()=>go(flat.indexOf(y)),(y.ok?'good ':'')+(x===y?'current':''))))
 $('#prev').disabled=!index
-$('#next').textContent=finish||index===flat.length-1?'查看报告 →':x.step===0&&!x.ok?'我看懂了 →':'下一页 →'
+$('#next').textContent=finish||index===flat.length-1?'看成绩 →':x.step===0&&!x.ok?'我看懂了 →':'下一页 →'
 msg.textContent=x.ok?(auto(x)?'答对了！':'已完成 ✓'):''
 msg.style.color='#117359'
 box.innerHTML='<h2>'+x.title+'</h2>'
@@ -215,7 +212,7 @@ if(x.opts){
  for(let i of x.order)a.append(btn(x.words[i],()=>{x.seq.push(i);render()},'',x.seq.includes(i)))
  box.append(a)
  if(!x.ok){let actions=document.createElement('div');actions.className='actions';actions.style.marginTop='13px'
- actions.append(btn('撤回',()=>{x.seq.pop();render()},'',!x.seq.length),btn('重排',()=>{x.seq=[];render()},'',!x.seq.length),btn('检查',e=>check(x.seq.map(i=>x.words[i]).join('')===x.words.join(''),e.currentTarget),'primary',x.seq.length!==x.words.length));box.append(actions)}
+ actions.append(btn('←',()=>{x.seq.pop();render()},'',!x.seq.length),btn('再来',()=>{x.seq=[];render()},'',!x.seq.length),btn('检查',e=>check(x.seq.map(i=>x.words[i]).join('')===x.words.join(''),e.currentTarget),'primary',x.seq.length!==x.words.length));box.append(actions)}
 }else{
  let area=document.createElement('textarea');area.value=x.text||'';area.placeholder='可以说一说，也可以写下来。';area.setAttribute('aria-label','我的回答');area.oninput=()=>x.text=area.value
  box.append(area,btn(x.ok?'已完成 ✓':'我完成了',()=>{x.ok=!x.ok;render()},x.ok?'good':'primary'))
@@ -224,7 +221,7 @@ if(x.opts){
 function report(){
 let d=$('#report'),end=new Date(finish||Date.now()),time=Math.floor((end-started)/1000),clock=[Math.floor(time/3600),Math.floor(time/60)%60,time%60].map(i=>String(i).padStart(2,'0')).join(':'),right=a=>a.filter(x=>x.ok&&!x.errors).length
 let row=(a,b)=>'<div class="flex"><span>'+a+'</span><b>'+b+'</b></div>'
-d.innerHTML='<header>'+art('bow')+'<small>K12 · 第二册 · 第四课</small><h1>语法 · '+(finish?'学习报告':'学习进度')+'</h1>'+end.toLocaleDateString('zh-CN')+'</header><section><div class="score flex"><b class="percent">'+Math.round(100*right(graded)/graded.length)+'%</b><div>'+row('第一次答对',right(graded)+' / '+graded.length)+row('答错次数',graded.reduce((n,x)=>n+(x.errors||0),0))+row('用时',clock)+'</div></div>'+lessons.map((a,i)=>row(topics[i],right(a.filter(auto))+' / '+a.filter(auto).length)).join('')+'<hr>'+row('看一看',done(flat.filter(x=>!x.step))+' / '+flat.filter(x=>!x.step).length)+row('口头或书面表达',done(spoken)+' / '+spoken.length)+'<p>只计算第一次答对的题目。口头或书面表达不计分。</p><div class="actions"></div></section>'
+d.innerHTML='<header>'+weather('snow')+'<small>K12 · 第二册 · 第四课</small><h1>语法 · '+(finish?'成绩':'已完成')+'</h1>'+end.toLocaleDateString('zh-CN')+'</header><section><div class="score flex"><b class="percent">'+Math.round(100*right(graded)/graded.length)+'%</b><div>'+row('第一次答对',right(graded)+' / '+graded.length)+row('答错次数',graded.reduce((n,x)=>n+(x.errors||0),0))+row('用时',clock)+'</div></div>'+lessons.map((a,i)=>row(topics[i],right(a.filter(auto))+' / '+a.filter(auto).length)).join('')+'<hr>'+row('看一看',done(flat.filter(x=>!x.step))+' / '+flat.filter(x=>!x.step).length)+row('说一说、写一写',done(spoken)+' / '+spoken.length)+'<p>只看第一次的答案。说一说、写一写不算分。</p><div class="actions"></div></section>'
 let a=d.querySelector('.actions');a.append(btn('返回',()=>d.close()))
 if(!finish)a.append(btn('继续学习',()=>{d.close();go(currentPart(flat))},'primary'))
 a.append(btn('重新开始',()=>{if(confirm('清除所有答案，重新开始吗？'))location.reload()}))
