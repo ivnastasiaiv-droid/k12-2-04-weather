@@ -40,21 +40,19 @@ footer,#status,.entry{display:flex;align-items:center;justify-content:center;gap
 }
 </style>
 <main><header><strong>K12 · Часть 2 · Урок 4</strong><h1>Работа с текстом 3</h1><div id="total"></div></header>
-<nav></nav><article><h2></h2><div id="cn" lang="zh"></div><div id="steps"></div><div id="task"></div><div id="status" role="status"></div><footer><button id="prev">← Назад</button><button id="next" class="primary">Дальше →</button></footer></article><button class="primary" id="results">Мои результаты</button><dialog id="report" aria-label="Результаты"></dialog><button id="reset">Повторить задание</button></main>
+<nav></nav><article><h2></h2><div id="steps"></div><div id="task"></div><div id="status" role="status"></div><footer><button id="prev">← Назад</button><button id="next" class="primary">Дальше →</button></footer></article><button class="primary" id="results">Мои результаты</button><dialog id="report" aria-label="Результаты"></dialog><button id="reset">Повторить задание</button></main>
 <script>
 const $=s=>document.querySelector(s),shuffle=a=>{a=[...a];for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let uid=0
 function art(kind){
-const id='sky'+uid++,snow=['snow','man','camera','frost'].includes(kind),night=['night','moon','stars'].includes(kind),storm=kind=='storm',rain=storm||kind=='rain',gray=rain||['snow','cloud'].includes(kind),wind=kind=='wind'
-let [top,low]=night?['#172354','#836fb6']:storm?['#37486e','#9fabc3']:gray?['#739abc','#dee9ed']:['#48b3e4','#fff4d8']
+const id='sky'+uid++,snow=['snow','man','camera','frost'].includes(kind),night=['night','moon','stars'].includes(kind),rain=kind=='rain',gray=rain||['snow','cloud'].includes(kind),wind=kind=='wind'
+let [top,low]=night?['#172354','#836fb6']:gray?['#739abc','#dee9ed']:['#48b3e4','#fff4d8']
 const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',path=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>',group=(x,y,s,body)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+body+'</g>'
 const cloud=(x,y,s,c)=>group(x,y,s,path('M0 0a18 18 0 0 1 4-36a29 29 0 0 1 55-4a22 22 0 0 1 27 16a13 13 0 0 1 0 26Z',c))
 const pine=(x,y,s)=>group(x,y,s,'<path stroke="#745149" stroke-width="6" d="M0 0V-44"/>'+repeat(3,i=>group(0,-12-i*19,1-i*.16,path('M-25 0Q-10-16 0-45Q10-16 25 0Q0 8-25 0',night?'#192f52':'#18675f')+path('M-22-4Q-9-19 0-45Q8-21 22-4L6-10L0-4L-8-10Z',snow?'#fff':night?'#265071':'#39937a'))))
 let sky=night?(kind!='stars'?circle(210,47,26,'#fff2a3')+circle(222,39,23,'url(#'+id+')'):'')+(kind!='moon'?repeat(32,i=>group(8+i*107%289,7+i*47%93,.4+i%4*.19,path('M0-6L1-1L5 0L1 1L0 6L-1 1L-5 0L-1-1Z','#fff2c4'))):''):gray?'':circle(219,50,43,'#fff7b644')+circle(219,50,32,'#fff7b688')+circle(219,50,24,'#ffdb68')
-if(kind=='bow')sky+=repeat(6,i=>'<circle cx="142" cy="158" r="'+(128-i*7)+'" stroke="'+['#ff6e64','#ffa84e','#ffe476','#76ca82','#519ce6','#976bc5'][i]+'" stroke-width="7.5" fill="none"/>')
-if(gray)sky+=repeat(5,i=>cloud(i*73-16,38+i%2*22,1.35,storm?['#465477','#596687'][i%2]:rain?'#7893ae':i%2?'#e1eaf2':'#c6d9e8'))
+if(gray)sky+=repeat(5,i=>cloud(i*73-16,38+i%2*22,1.35,rain?'#7893ae':i%2?'#e1eaf2':'#c6d9e8'))
 else if(!night)sky+=cloud(29,55,.63,'#ffffffdd')+cloud(244,87,.52,'#ffffffcc')
-if(storm)sky+=path('M140 47L105 101H131L107 149L173 80H144L169 47Z','#ffeb83')
 if(wind)sky+='<path d="M15 81H170a14 14 0 1 0-14-14M65 93H229a11 11 0 1 0-11-11M30 105H145a10 10 0 1 1-10 10" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>'
 let house=group(186,111,.87,path('M0 28L31 1H85L105 28V67H0Z','#f3be84')+path('M0 28L31 1L60 28V67H0Z','#ffe4aa')+path('M72 10V-8H84V20Z','#975047')+path('M-8 29L30-5H85L115 29H56L30 6L-1 34Z',snow?'white':'#cf5544')+path('M18 67V37H40V67Z','#864635')+'<rect x="73" y="36" width="18" height="19" fill="#ffdf68" stroke="#925442" stroke-width="4"/><path d="M82 36V55M73 46H91" stroke="#925442" stroke-width="2"/>'+circle(30,22,6,'#ac6543'))
 let ground=path('M0 145L63 81L104 123L168 77L243 139L300 105V220H0Z',night?'#494977':'#80b1c7')+path('M35 110L63 81L85 104L64 96L55 105L51 99ZM138 99L168 77L196 100L169 90L161 96L155 92Z','#ffffffa8')+path('M0 119Q108 168 300 119V220H0Z',snow?'#cee8f6':night?'#33436b':'#6db6a3')+pine(167,164,.61)+house+pine(281,176,1.02)+path('M0 172Q80 136 300 175V220H0Z',snow?'#eefbff':night?'#39487a':'#a2cf76')+path('M211 168Q123 183 197 220H275Q154 183 211 168',snow?'#d4eaf6':night?'#6c6990':'#eed395')+pine(22,183,1.14)+pine(56,188,.78)+path('M0 187Q82 169 183 220H0Z',snow?'white':night?'#24385d':'#65ae75')
@@ -63,6 +61,27 @@ if(kind=='camera')ground+=group(60,86,1,'<path d="M20 20Q69-71 125 20" fill="non
 let fx=rain?repeat(62,i=>'<path d="M'+i*79%310+' '+(50+i*61%158)+'l-6 13" stroke="#daefff" stroke-width="2.4" stroke-linecap="round"/>'):kind=='snow'?repeat(65,i=>circle(i*67%300,i*53%182,1.6+i%3,'white')):wind?repeat(9,i=>group(31+i*97%255,60+i*43%98,.8,path('M0 0Q0-15 23-11Q17 4 0 0',i%2?'#f89932':'#dc6531'))):''
 return '<svg viewBox="0 0 300 220" aria-hidden="true"><defs><linearGradient id="'+id+'" x2="0" y2="100%"><stop stop-color="'+top+'"/><stop offset="1" stop-color="'+low+'"/></linearGradient></defs><rect width="300" height="220" fill="url(#'+id+')"/>'+sky+ground+fx+'</svg>'}
 $('header').insertAdjacentHTML('beforeend',art('man'))
+function weather(k){
+const bg={sun:'#fff1c8',rain:'#deefff',cloud:'#e6edf5',wind:'#d8f6f1',snow:'#dbeaff',windyRain:'#d8f0fc',camera:'#ffeadc'}
+if(!bg[k])throw Error(k)
+const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const group=(spec,body)=>'<g transform="'+spec+'">'+body+'</g>'
+const strokes=(d,c,w)=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" fill="none"/>'
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const cloud='<path d="M75 132a34 34 0 0 1 4-68a48 48 0 0 1 90-12a38 38 0 0 1 52 24a28 28 0 1 1 2 56Z" fill="#7394b6"/><path d="M75 120a28 28 0 0 1 8-55a46 46 0 0 1 86-15a36 36 0 0 1 49 25a23 23 0 0 1 5 45Z" fill="#a5bdd6"/>'
+const wind=strokes('M45 88H167a25 25 0 1 0-25-25M74 116H226a19 19 0 1 0-19-19M43 144H163a23 23 0 1 1-23 23','#137c83',12)
+const drops=repeat(5,i=>strokes('M'+(80+37*i)+' '+(148+13*(i%2))+'l-13 30','#1f7bc6',10))
+const flakes=repeat(3,i=>group('translate('+(88+62*i)+' '+(161+i%2*17)+')',repeat(6,j=>group('rotate('+60*j+')',strokes('M0 0V-22M-7-15L0-10L7-15','#3166ad',4)))))
+let drawing={
+sun:repeat(12,i=>group('rotate('+i*30+' 150 110)',strokes('M150 17V37','#f49a17',11)))+circle(150,110,59,'#ffb21f')+circle(146,105,52,'#ffd44a'),
+cloud:group('translate(0 26)',cloud),
+rain:cloud+drops,snow:cloud+flakes,wind,
+windyRain:group('translate(4 18) scale(.67)',cloud+drops)+group('translate(124 62) scale(.66)',wind),
+camera:'<rect x="51" y="46" width="38" height="22" rx="6" fill="#e86b4a"/><path d="M98 68L115 35H182L201 68" fill="#294965"/><rect x="30" y="59" width="240" height="133" rx="20" fill="#234260"/><rect x="30" y="59" width="240" height="48" rx="18" fill="#6285a2"/><rect x="213" y="73" width="39" height="19" rx="5" fill="#ffefb0"/>'+circle(146,125,62,'#142d46')+circle(146,125,52,'#b1e6e5')+circle(146,125,44,'#25749a')+circle(146,125,32,'#223b64')+circle(130,108,11,'#ccf6ff')+circle(160,139,5,'#fff')
+}
+return '<svg viewBox="0 0 300 220" aria-hidden="true"><rect width="300" height="220" fill="'+bg[k]+'"/>'+drawing[k]+'</svg>'
+}
+
 const lines=[
 '今天有点儿冷，你知道今天多少度吗？',
 '零下5度，而且天气预报说今天会下雪。',
@@ -73,49 +92,49 @@ const lines=[
 const roles=['同学','大叔'], stages=[['读前','До чтения'],['读中','Во время чтения'],['读后','После чтения']]
 const pages=[]
 let stage=0
-function add(label,ru,cn,type,rows,pics=[]){pages.push({stage,label,ru,cn,type,rows,pics,state:{}})}
-add('Разговор','Ответь на вопросы устно.','说一说，回答问题。','oral',['今天你那儿的天气怎么样？多少度？','你喜欢冬天吗？为什么？','你住的地方冬天经常下雪吗？','你见过雪吗？下雪的时候，你想做什么？'],['sun:26','rain:8','snow:-4'])
-add('По картинкам','Рассмотри картинки и предположи, о чём будут говорить герои.','看图，猜一猜他们会说什么。','oral',['这两个地方的天气有什么不同？','一个同学和一位大叔在聊天。你觉得谁想看雪？为什么？','他们为什么要带相机？'],['sun','snow','camera'])
-add('Сочетания','Соедини части выражений. Выбери карточку слева, затем справа.','连一连。先选左边的，再选右边的。','pair',[['零下','五度'],['一台','相机'],['天气','预报'],['看雪的','机会'],['生活在','东北']])
-add('Слова','Вставь подходящее слово.','选词填空。','quiz',[
-['我___住在上海，现在住在北京。','以前','今后','而且'],
-['我___没去过东北，这是第一次。','从来','经常','正常'],
+function add(label,ru,type,rows,pics=[]){pages.push({stage,label,ru,type,rows,pics,state:{}})}
+add('Разговор','Ответьте на вопросы устно.','oral',['今天天气怎么样？今天多少度？','你喜欢冬天吗？为什么？','你生活的地方冬天经常下雪吗？','你见过雪吗？下雪的时候，你想做什么？'],['sun:26','rain:8','snow:-4'])
+add('По картинкам','Рассмотрите картинки. Предположите, о чём будут говорить ученик и его собеседник.','oral',['哪儿冷？哪儿热？','同学想看雪吗？为什么？','他为什么要准备相机？'],['sun','snow','camera'])
+add('Сочетания','Соедините части выражений. Выберите карточку слева, затем карточку справа.','pair',[['零下','五度'],['快准备','相机'],['天气','预报'],['看雪的','机会'],['生活在','东北']])
+add('Слова','Вставьте подходящее слово.','quiz',[
+['我___在北京生活，现在在东北生活。','以前','今后','而且'],
+['我___没去过东北。','从来','经常','正常'],
 ['这儿冬天下雪很___。','正常','经常','从来'],
 ['一个星期有五天都下雨。这里___下雨。','经常','正常','因为'],
 ['我不知道他几点来，___一会儿就到了。','也许','而且','从来']])
 stage=1
-add('Диалог','Прочитайте диалог по ролям. Затем поменяйтесь ролями.','分角色朗读对话，然后交换角色再读一遍。','read',[])
-add('Содержание','Выбери правильный ответ по тексту.','根据课文选择正确的答案。','quiz',[
+add('Диалог','Прочитайте диалог по ролям. Затем поменяйтесь ролями и прочитайте его ещё раз.','read',[])
+add('Содержание','Выберите правильный ответ по тексту.','quiz',[
 ['同学觉得今天天气怎么样？','有点儿冷。','特别热。','不冷也不热。'],
 ['今天多少度？','零下五度。','五度。','零下十五度。'],
-['天气预报说今天会怎么样？','会下雪。','会下雨。','会打雷。'],
-['听了天气预报，同学觉得怎么样？','很高兴。','很害怕。','很难受。'],
-['大叔觉得东北什么时候经常下雪？','冬天。','夏天。','秋天。'],
-['大叔让同学准备什么？','相机。','雨伞。','手机。']])
-add('Кто сказал','Определи, кто это сказал.','这些话是谁说的？','quiz',[3,0,5,4,1,2].map(i=>[i==5?'也许一会儿就下雪了。':i==4?'所以我特别想看雪。':lines[i],roles[i%2],roles[1-i%2]]))
-add('Найди в тексте','Нажми на реплику, в которой есть ответ на вопрос.','读问题，选出能回答问题的那段话。','find',[
-['谁告诉同学今天的气温？',1],['听到要下雪，同学马上说了什么？',2],['大叔怎么问同学以前住的地方的天气？',3],['同学为什么特别想看雪？',4],['大叔为什么觉得今后看雪的机会很多？',5]])
-add('Порядок реплик','Выбирай реплики по порядку, чтобы восстановить диалог.','按课文的顺序选择句子，组成对话。','order',lines)
+['天气预报说今天会怎么样？','会下雪。','会下雨。','会刮风。'],
+['听说今天会下雪，同学怎么说？','太好了！','我怕冷。','我不想看雪。'],
+['大叔说，东北的冬天经常下雪吗？','经常下雪。','从来不下雪。','每天都下雨。'],
+['大叔让同学做什么？','准备相机。','去动物园。','看天气预报。']])
+add('Кто сказал','Определите, кто произнёс эту реплику.','quiz',[3,0,5,4,1,2].map(i=>[i==5?'也许一会儿就下雪了。':i==4?'所以我特别想看雪。':lines[i],roles[i%2],roles[1-i%2]]))
+add('Найдите в тексте','Нажмите на реплику, в которой есть ответ на вопрос.','find',[
+['今天多少度？',1],['听说今天会下雪，同学怎么说？',2],['大叔问了同学什么？',3],['同学为什么特别想看雪？',4],['大叔让同学准备什么？',5]])
+add('Порядок реплик','Выберите реплики в том порядке, в котором они звучат в диалоге.','order',lines)
 stage=2
-add('Верно ли','Определи, соответствует ли утверждение тексту.','判断下面的说法对不对。','quiz',[
-['同学想知道今天的气温。',1],['天气预报说今天会下雨。',0],['同学以前住的地方冬天经常下雪。',0],['听说今天会下雪，同学很高兴。',1],['大叔觉得在东北冬天下雪很正常。',1],['大叔说外面已经下雪了。',0],['大叔觉得同学以后还有很多机会看雪。',1]
+add('Верно ли','Определите, соответствует ли утверждение тексту.','quiz',[
+['同学想知道今天多少度。',1],['天气预报说今天会下雨。',0],['同学以前生活的地方经常下雪。',0],['听说今天会下雪，同学很高兴。',1],['大叔觉得在东北冬天下雪很正常。',1],['大叔说今天不会下雪。',0],['大叔说，同学今后看雪的机会很多。',1]
 ].map(([q,t])=>[q,t?'对':'不对',t?'不对':'对']))
-add('Исправь ошибки','Скажи правильную фразу целиком, затем выбери замену для выделенной части.','先说出正确的句子，再选出合适的词语替换画线部分。','quiz',[
+add('Исправьте ошибки','Произнесите исправленное предложение целиком. Затем выберите замену для подчёркнутой части.','quiz',[
 ['今天是<u>五度</u>。','零下五度','零下十度','十五度'],
-['同学以前生活的地方<u>经常下雪</u>。','从来没下过雪','每天都下雪','有时下雪'],
-['大叔说，在东北，<u>夏天</u>经常可以看到雪。','冬天','春天','秋天'],
-['大叔让同学快准备<u>雨伞</u>。','相机','手机','书包'],
-['大叔说，一会儿<u>一定</u>会下雪。','也许','不会','从来']])
-add('Восстанови текст','Восстанови диалог. Выбери слова для каждого пропуска.','选词填空，把对话补充完整。','gaps',[
+['同学以前生活的地方<u>经常下雪</u>。','从来没下过雪','每天都下雪','下过很多次雪'],
+['天气预报说今天会<u>下雨</u>。','下雪','刮风','变热'],
+['大叔让同学快<u>去动物园</u>。','准备相机','看天气预报','去北京'],
+['大叔说，同学今后看雪的机会<u>很少</u>。','很多','不多','越来越少']])
+add('Восстановите текст','Восстановите диалог. Выберите подходящее слово или выражение для каждого пропуска.','gaps',[
 ['而且','因为','从来'],['以前','今后','而且'],['正是因为','也许','而且'],['从来','今后','正常'],['东北','相机','机会'],['正常','经常','以前'],['经常','正常','而且'],['今后','从来','以前'],['机会','生活','冬天'],['相机','机会','东北'],['也许','从来','而且']])
-add('Вопросы','Ответь устно полными предложениями.','请用完整的句子回答问题。','oral',[
-'同学先问了大叔什么问题？','大叔说今天多少度？天气预报怎么说？','同学以前生活的地方下过雪吗？','为什么同学特别想看雪？','为什么大叔觉得同学今后有很多机会看雪？','大叔为什么让同学快准备相机？','对话结束的时候，已经下雪了吗？你怎么知道的？'])
-add('Пересказ','Представь себя на месте ученика. Перескажи разговор по картинкам от первого лица.','假如你是这位同学，请看图，用“我”来讲一讲今天的事。','oral',[],['cloud:-5','sun','snow','camera'])
-add('Новый диалог','Выберите картинку и разыграйте новый разговор из шести реплик.','选一张图，两个人一起编一段对话，每人说三句话。','oral',['你和朋友周末想去动物园。','明天天气怎么样？你们还去吗？为什么？','你们要准备什么？'],['sun:22','storm:13','snow:-3'])
+add('Вопросы','Ответьте устно полными предложениями.','oral',[
+'同学想知道什么？','大叔说今天多少度？天气预报怎么说？','同学以前生活的地方下过雪吗？','同学为什么特别想看雪？','东北的冬天经常下雪吗？','大叔为什么让同学快准备相机？','同学今后看雪的机会多吗？为什么？'])
+add('Пересказ','Представьте себя на месте ученика. Перескажите разговор от первого лица с опорой на картинки.','oral',[],['cloud:-5','sun','snow','camera'])
+add('Новый диалог','Выберите картинку с прогнозом на выходные. Разыграйте разговор о походе в зоопарк. Произнесите по три реплики каждый.','oral',['你和朋友周末想去动物园。','周末天气怎么样？你们还去吗？为什么？','你们要准备什么？'],['sun:22','rain:13','snow:-3'])
 let p=0,show=false
 const task=$('#task'),statusBox=$('#status'),make=(tag,cls='',html='')=>{let e=document.createElement(tag);e.className=cls;e.innerHTML=html;return e}
 function button(label,fn,cls='',disabled=false){let b=make('button',cls,label);b.onclick=fn;b.disabled=disabled;return b}
-function feedback(ok,b){if(!ok){let {type,state:d}=pages[p];miss(d,type=='pair'?d.sel:d.n)}statusBox.textContent=ok?'✓ Верно!':'Попробуй ещё раз.';statusBox.style.color=ok?'#087059':'#ae462e';if(!ok&&b){b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),650)}}
+function feedback(ok,b){if(!ok){let {type,state:d}=pages[p];miss(d,type=='pair'?d.sel:d.n)}statusBox.textContent=ok?'✓ Верно!':'Попробуйте ещё раз.';statusBox.style.color=ok?'#087059':'#ae462e';if(!ok&&b){b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),650)}}
 function go(i){p=i;show=false;render();if($('nav').getBoundingClientRect().top<0)$('nav').scrollIntoView()}
 function menu(){
 let current=pages[p]
@@ -127,8 +146,8 @@ $('#next').textContent=p==pages.length-1?'Итог →':'К заданию →';
 }
 function dialogue(){let box=make('div','dialogue');lines.forEach((v,i)=>box.append(make('div','line zh','<b>'+roles[i%2]+'</b><span>'+v+'</span>')));return box}
 function render(){
-let {stage,ru,cn,type,rows,pics,state:d}=pages[p]
-$('h2').textContent=ru;$('#cn').textContent=cn;task.replaceChildren();statusBox.textContent=''
+let {stage,ru,type,rows,pics,state:d}=pages[p]
+$('h2').textContent=ru;task.replaceChildren();statusBox.textContent=''
 let refresh=()=>{render();feedback(true)}
 if(stage==1&&type!='find'){
 let visible=type=='read'?!show:show
@@ -137,7 +156,7 @@ if(visible)task.append(dialogue())
 }
 if(pics.length){
 let deck=make('div','deck')
-pics.forEach((x,i)=>{let [k,t]=x.split(':'),html=art(k)+(t?'<div class="temp">'+(+t>0?'+':'−')+Math.abs(t)+' °C</div>':'')
+pics.forEach((x,i)=>{let [k,t]=x.split(':'),html=weather(k)+(t?'<div class="temp">'+(+t>0?'+':'−')+Math.abs(t)+' °C</div>':'')
 let card=p==pages.length-1?button(html,()=>{d.pic=i;render()},d.pic==i?'selected':''):make('div','',html)
 deck.append(card)})
 task.append(deck)}
@@ -151,7 +170,7 @@ rows.forEach((_,i)=>[i,d.perm[i]].forEach((j,side)=>{
 let hit=d.used.includes(j)
 grid.append(button(rows[j][side]+(hit?' ✓'+(j+1):''),e=>{
 if(!side){d.sel=j;render();return}
-if(d.sel==null){statusBox.textContent='Выбери карточку слева.';return}
+if(d.sel==null){statusBox.textContent='Выберите карточку слева.';return}
 if(d.sel!==j)return feedback(false,e.currentTarget)
 d.used.push(j);d.sel=null;d.done=d.used.length===rows.length;refresh()
 },'zh '+(hit?'good':d.sel===j&&!side?'selected':''),hit))
